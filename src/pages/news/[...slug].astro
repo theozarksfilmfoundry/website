@@ -1,0 +1,153 @@
+---
+// One news post. A page is built for every post in the Wix Blog. The headline, picture,
+// author, body and tags all come from the post in Wix.
+import Base from "../../layouts/Base.astro";
+import PostCard from "../../components/PostCard.astro";
+import { categoryOf, getNews, getPost, newsPath } from "../../lib/wix-content";
+
+export async function getStaticPaths() {
+  const { posts } = await getNews();
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { summary: post } }));
+}
+
+const { summary } = Astro.props;
+const { categories } = await getNews();
+const article = await getPost(summary.slug);
+const post = article?.post;
+const view = post ?? summary;
+const category = categoryOf(view, categories);
+const pageUrl = new URL(newsPath(view.slug), Astro.site).href;
+const meta = [view.authorName && `By ${view.authorName}`, view.dateLabel, view.minutesToRead > 0 && `${view.minutesToRead} min read`].filter(Boolean).join(" · ");
+---
+
+<Base title={post?.seoTitle || view.title} description={post?.seoDescription || view.excerpt || undefined} active="news" image={view.coverUrl || undefined} ogType="article">
+  <article>
+    <header class="wrap head">
+      <nav aria-label="Breadcrumb" class="small crumbs">
+        <a href="/news">News</a>
+        {category && <><span aria-hidden="true">/</span><span>{category.label}</span></>}
+      </nav>
+      {category && <span class="tag tag--green">{category.label}</span>}
+      <h1 class="h1" style="max-width: 960px">{view.title}</h1>
+      {meta && <p class="small mu"><time datetime={view.dateISO}>{meta}</time></p>}
+    </header>
+
+    {
+      view.coverUrl && (
+        <figure class="wrap cover-fig">
+          <img class="cover" src={view.coverUrl} alt={view.coverAlt} decoding="async" />
+        </figure>
+      )
+    }
+
+    <div class="wrap g12 body-sec">
+      <aside class="s2 share" aria-label="Share">
+        <p class="eb eb--sm mu">Share</p>
+        <a class="small" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`} target="_blank" rel="noopener">Facebook</a>
+        <a class="small" href={`mailto:?subject=${encodeURIComponent(view.title)}&body=${encodeURIComponent(pageUrl)}`}>Email</a>
+        <button type="button" class="small linklike" data-copy-link={pageUrl}>Copy link</button>
+      </aside>
+      <div class="s7 at4 stack gap-8">
+        {
+          post?.bodyHtml ? (
+            <div class="rich prose" set:html={post.bodyHtml} />
+          ) : post?.paragraphs.length ? (
+            <div class="rich prose">{post.paragraphs.map((p) => <p>{p}</p>)}</div>
+          ) : (
+            <div class="notice notice--warning"><p class="notice__title">We couldn't load this post just now</p><p>Please check back soon.</p></div>
+          )
+        }
+        {
+          article && article.tags.length > 0 && (
+            <div class="row gap-3 tags">
+              <span class="small mu">Tagged:</span>
+              {article.tags.map((tag) => <span class="small">{tag.label}</span>)}
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </article>
+
+  {
+    article && article.related.length > 0 && (
+      <section class="bg-blue-soft sec--sm" aria-labelledby="rel">
+        <div class="wrap stack gap-8">
+          <div class="between items-end">
+            <h2 id="rel" class="h2">More from the newsroom</h2>
+            <a class="more" href="/news">All news</a>
+          </div>
+          <div class="cols3">
+            {article.related.map((p) => <PostCard post={p} category={categoryOf(p, categories)?.label} compact />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+</Base>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy-link]")) {
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copyLink ?? location.href);
+        button.textContent = "Link copied";
+      } catch {
+        button.textContent = "Couldn't copy";
+      }
+    });
+  }
+</script>
+
+<style>
+  .head {
+    padding-block: 48px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    text-align: center;
+  }
+  .cover-fig {
+    margin-block: 0;
+  }
+  .cover-fig img {
+    max-height: 600px;
+  }
+  .body-sec {
+    padding-block: 64px 80px;
+    row-gap: 32px;
+  }
+  .share {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding-top: 6px;
+  }
+  .share a,
+  .linklike {
+    font-weight: 700;
+  }
+  @media (max-width: 899px) {
+    .share {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 20px;
+    }
+  }
+  .linklike {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-family: inherit;
+    color: var(--link);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .tags {
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+</style>

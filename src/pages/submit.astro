@@ -1,0 +1,244 @@
+---
+import Base from "../layouts/Base.astro";
+import WixForm from "../components/WixForm.astro";
+
+// The choices in the left-hand list. `key` is the id of the matching panel below.
+const types = [
+  { key: "event", label: "Community calendar event", desc: "Promote a film-related event or class" },
+  { key: "job", label: "Project or job listing", desc: "Find crew for a paid or volunteer project" },
+  { key: "showcase", label: "Filmmakers Showcase", desc: "Submit your film to screen" },
+  { key: "crew", label: "Regional crew list", desc: "Be considered for local projects" },
+  { key: "location", label: "Location", desc: "Add a property you own" },
+  { key: "creator", label: "Creator Series assets", desc: "For booked speakers" },
+  { key: "volunteer", label: "Volunteer", desc: "Help run events and committees" },
+  { key: "email", label: "Email list", desc: "Events, workshops and opportunities" },
+];
+---
+
+<Base
+  title="Submit"
+  description="Post a project, promote your event, send us your film or join a database. Pick what you're submitting and we'll take it from there."
+  active="events"
+>
+  <section class="bg-gold-soft intro">
+    <div class="wrap stack gap-4">
+      <nav aria-label="Breadcrumb" class="small crumbs">
+        <a href="/get-involved">Get Involved</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Submit</span>
+      </nav>
+      <h1 class="h1">Submit to the Foundry</h1>
+      <p class="lead" style="max-width: 760px">
+        Post a project, promote your event, send us your film or join a database. Pick what you're submitting and we'll take it from there.
+      </p>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top: 64px">
+    <div class="wrap g12 items-start">
+      <!-- Without JavaScript these are jump links and every panel shows; the script below turns them into tabs. -->
+      <nav class="s4 types" aria-label="What are you submitting?" data-submit-types>
+        {
+          types.map((t) => (
+            <a class="ty" href={`#${t.key}`} id={`tab-${t.key}`} data-pane={t.key}>
+              <strong>{t.label}</strong>
+              <span>{t.desc}</span>
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="s7 at6 panes" data-submit-panes>
+        <section id="event" class="pane stack gap-6" aria-labelledby="h-event">
+          <div class="stack gap-2">
+            <h2 id="h-event" class="h2">Community calendar event</h2>
+            <p class="body mu">
+              Have a film-related event or class to promote? We review every submission and may add it to the calendar and the newsletter.
+            </p>
+          </div>
+          <WixForm form="submitEvent" submitLabel="Submit event" />
+        </section>
+
+        <section id="job" class="pane stack gap-6" aria-labelledby="h-job">
+          <div class="stack gap-2">
+            <h2 id="h-job" class="h2">Project or job listing</h2>
+            <p class="body mu">
+              Need help with a project? We'll list approved projects on the site and send them to our email list. Paid or volunteer, just tell us
+              which.
+            </p>
+          </div>
+          <WixForm form="submitListing" submitLabel="Submit listing" />
+        </section>
+
+        <section id="showcase" class="pane stack gap-6" aria-labelledby="h-showcase">
+          <div class="stack gap-2">
+            <h2 id="h-showcase" class="h2">Filmmakers Showcase</h2>
+            <p class="body mu">Want your film on the Studio 1 screen? Submit it with a screener link and we'll be in touch.</p>
+          </div>
+          <WixForm form="submitFilm" submitLabel="Submit film" />
+        </section>
+
+        <section id="crew" class="pane stack gap-6" aria-labelledby="h-crew">
+          <div class="stack gap-2">
+            <h2 id="h-crew" class="h2">Regional crew list</h2>
+            <p class="body mu">Local filmmaker or crew? Join the list productions use to hire in the region.</p>
+          </div>
+          <WixForm form="joinCrewList" submitLabel="Join the crew list" />
+        </section>
+
+        <section id="location" class="pane stack gap-4" aria-labelledby="h-location">
+          <h2 id="h-location" class="h2">Add a location</h2>
+          <p class="body mu">
+            Property owners can list a location for film projects on the Film Office's residents page. You must own the property to submit.
+          </p>
+          <div class="row"><a class="btn" href="/film-office/residents">List your location</a></div>
+        </section>
+
+        <section id="creator" class="pane stack gap-6" aria-labelledby="h-creator">
+          <div class="stack gap-2">
+            <h2 id="h-creator" class="h2">Creator Series speaker assets</h2>
+            <p class="body mu">
+              Booked for a Creator Series or Filmmakers on Filmmaking event? Send your bio and photos here. Want to be considered?
+              <a href="/contact">Reach out to us directly</a>.
+            </p>
+          </div>
+          <WixForm form="speakerAssets" submitLabel="Send assets" />
+        </section>
+
+        <section id="volunteer" class="pane stack gap-4" aria-labelledby="h-volunteer">
+          <h2 id="h-volunteer" class="h2">Volunteer sign-up</h2>
+          <p class="body mu">
+            Want to help run events, join a committee or support what we do? Volunteers sign up and schedule shifts through POINT, and we'll get you
+            into the next training class.
+          </p>
+          <div class="row"><a class="btn" href="/get-involved#vol">Volunteer with us</a></div>
+        </section>
+
+        <section id="email" class="pane stack gap-6" aria-labelledby="h-email">
+          <div class="stack gap-2">
+            <h2 id="h-email" class="h2">Join the email list</h2>
+            <p class="body mu">Hear about upcoming events, workshops and project opportunities, once a month.</p>
+          </div>
+          <WixForm form="newsletter" layout="inline" submitLabel="Subscribe" />
+        </section>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Turns the list of jump links into tabs: one panel shows at a time.
+  // The address keeps the choice (/submit#showcase), so links to a specific panel work.
+  const list = document.querySelector<HTMLElement>("[data-submit-types]");
+  const panes = document.querySelector<HTMLElement>("[data-submit-panes]");
+  if (list && panes) {
+    const tabs = Array.from(list.querySelectorAll<HTMLAnchorElement>("[data-pane]"));
+    const keys = tabs.map((tab) => tab.dataset.pane ?? "");
+
+    const select = (key: string, focus = false) => {
+      for (const tab of tabs) {
+        const on = tab.dataset.pane === key;
+        tab.setAttribute("aria-selected", String(on));
+        tab.tabIndex = on ? 0 : -1;
+        if (on && focus) tab.focus();
+        const pane = document.getElementById(tab.dataset.pane ?? "");
+        if (pane) pane.hidden = !on;
+      }
+    };
+
+    list.setAttribute("role", "tablist");
+    list.setAttribute("aria-orientation", "vertical");
+    panes.classList.add("is-tabs");
+    for (const tab of tabs) {
+      const key = tab.dataset.pane ?? "";
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", key);
+      const pane = document.getElementById(key);
+      pane?.setAttribute("role", "tabpanel");
+      pane?.setAttribute("aria-labelledby", tab.id);
+      tab.addEventListener("click", (event) => {
+        event.preventDefault();
+        history.replaceState(null, "", `#${key}`);
+        select(key);
+      });
+    }
+    list.addEventListener("keydown", (event) => {
+      const current = tabs.findIndex((tab) => tab.getAttribute("aria-selected") === "true");
+      let next = current;
+      if (event.key === "ArrowDown") next = (current + 1) % tabs.length;
+      else if (event.key === "ArrowUp") next = (current - 1 + tabs.length) % tabs.length;
+      else if (event.key === "Home") next = 0;
+      else if (event.key === "End") next = tabs.length - 1;
+      else if (event.key === " ") {
+        event.preventDefault();
+        (event.target as HTMLElement).click();
+        return;
+      } else return;
+      event.preventDefault();
+      const key = keys[next];
+      history.replaceState(null, "", `#${key}`);
+      select(key, true);
+    });
+
+    const fromHash = () => {
+      const key = location.hash.slice(1);
+      select(keys.includes(key) ? key : keys[0]);
+    };
+    window.addEventListener("hashchange", fromHash);
+    fromHash();
+  }
+</script>
+
+<style>
+  .intro {
+    padding-block: 48px;
+  }
+
+  /* The list of things you can submit. */
+  .types {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--line);
+  }
+  .ty {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 20px;
+    border-left: 4px solid transparent;
+    border-bottom: 1px solid var(--line);
+    color: var(--text);
+    text-decoration: none;
+    transition: background-color 0.12s;
+  }
+  .ty:hover {
+    background: var(--gold-soft);
+    color: var(--text);
+  }
+  .ty[aria-selected="true"],
+  .ty[aria-selected="true"]:hover {
+    background: var(--blue-soft);
+    border-left-color: var(--toff-blue);
+  }
+  .ty strong {
+    font-size: 17px;
+  }
+  .ty span {
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--text-muted);
+  }
+
+  /* Panels: stacked with dividers until the script turns them into tabs. */
+  .pane {
+    scroll-margin-top: 24px;
+  }
+  .pane[hidden] {
+    display: none;
+  }
+  .panes:not(.is-tabs) .pane + .pane {
+    margin-top: 48px;
+    padding-top: 48px;
+    border-top: 1px solid var(--line);
+  }
+</style>

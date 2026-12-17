@@ -1,0 +1,80 @@
+---
+// Where Wix's checkout sends people after they buy tickets. The address carries
+// ?orderNumber=…&eventId=…, and the order is read from Wix in the visitor's browser.
+// This is the only page that says "you're booked" for ticketed events.
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Order confirmation" description="Your ticket order with The Ozarks Film Foundry." active="events">
+  <meta slot="head" name="robots" content="noindex" />
+  <section class="sec">
+    <div class="wrap" style="max-width: 760px">
+      <div class="stack gap-6" data-order>
+        <h1 class="h1">Checking your order…</h1>
+        <div class="skeleton" role="status" aria-label="Loading your order" style="min-height: 160px"></div>
+      </div>
+      <noscript><p class="body">This page needs JavaScript to show your order. Your confirmation email has all the details.</p></noscript>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { createOrderStore, type OrderState } from "../wix/events/events-order-store";
+  import { el } from "../scripts/dom";
+
+  const host = document.querySelector<HTMLElement>("[data-order]");
+  const params = new URLSearchParams(location.search);
+  const store = createOrderStore({ orderNumber: params.get("orderNumber") ?? "", eventId: params.get("eventId") ?? "" });
+
+  function draw(state: OrderState): void {
+    if (!host) return;
+    const links = el("div", { class: "row gap-3" }, el("a", { class: "btn btn2", href: "/events" }, "Back to the calendar"));
+
+    if (!state.orderNumber || !state.eventId) {
+      host.replaceChildren(
+        el("h1", { class: "h1" }, "No order to show"),
+        el("p", { class: "lead" }, "This page shows your tickets right after checkout. If you've bought tickets, your confirmation email has everything you need."),
+        links,
+      );
+      return;
+    }
+    if (state.loading) return;
+
+    const children: Node[] = [el("p", { class: "eb mu" }, `Order ${state.orderNumber}`), el("h1", { class: "h1" }, "Thank you. You're booked.")];
+    if (state.event) children.push(el("p", { class: "lead" }, `${state.event.title} · ${state.event.dateLabel}`));
+
+    const { order } = state;
+    if (order) {
+      if (order.email) children.push(el("p", { class: "body" }, `We've sent a confirmation to ${order.email}.`));
+      const table = el("table", { class: "cs" }, el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Ticket"), el("th", { scope: "col" }, "Qty"), el("th", { scope: "col" }, "Total"))));
+      const body = el("tbody", {});
+      for (const item of order.items) body.append(el("tr", {}, el("td", {}, item.name), el("td", {}, item.quantity), el("td", {}, item.total)));
+      table.append(body);
+      children.push(el("div", { class: "table-scroll" }, table));
+
+      const totals = el("dl", { class: "reg__totals" });
+      const line = (label: string, value: string, strong = false): void => {
+        if (!value) return;
+        totals.append(el("dt", { class: strong ? "reg__total" : "" }, label), el("dd", { class: strong ? "reg__total" : "" }, value));
+      };
+      line("Subtotal", order.subtotal);
+      line("Discount", order.couponDiscount);
+      if (order.tax) line(order.tax.name || "Tax", order.tax.amount);
+      if (order.fee) line("Service fee", order.fee.amount);
+      line("Total", order.total, true);
+      children.push(totals);
+
+      if (order.ticketsReady && order.ticketsPdfUrl) links.prepend(el("a", { class: "btn", href: order.ticketsPdfUrl, target: "_blank", rel: "noopener" }, "Download tickets (PDF)"));
+      else if (state.polling) children.push(el("p", { class: "small mu", role: "status" }, "Your tickets are being prepared…"));
+    } else {
+      children.push(el("p", { class: "body" }, "Your order went through. We couldn't load the details here, but your confirmation email has your tickets."));
+    }
+    if (state.event?.addToCalendar.google) links.append(el("a", { class: "btn btn2", href: state.event.addToCalendar.google, target: "_blank", rel: "noopener" }, "Add to calendar"));
+    children.push(links);
+    host.replaceChildren(...children);
+  }
+
+  store.subscribe(draw);
+  store.start();
+  draw(store.getState());
+</script>

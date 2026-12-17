@@ -1,0 +1,190 @@
+---
+// Film Office → Filming & your property: what property owners can expect from a
+// production, questions to ask, and the "list your location" form.
+import { Image } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import WixForm from "../../components/WixForm.astro";
+import { site, telHref } from "../../data/site";
+import marquee from "../../assets/illustrations/downtown-marquee.svg";
+import lakeBluffs from "../../assets/illustrations/lake-bluffs.svg";
+
+interface Role {
+  question: string;
+  answer: string;
+}
+
+/** The two "who you'll meet" explanations. */
+const roles: Role[] = [
+  {
+    question: "What is a location scout?",
+    answer:
+      "A scout finds places that match the script. They'll ask to look around and take photos, usually for a few minutes. A visit from a scout isn't a commitment from you or the production.",
+  },
+  {
+    question: "What is a location manager?",
+    answer:
+      "Once a place is chosen, the location manager is your contact from agreement to wrap. They negotiate the fee, handle permits and neighbors, and make sure your property is returned the way they found it.",
+  },
+];
+
+/** Questions to ask before you say yes. */
+const questions: string[] = [
+  "How many days, counting prep and wrap?",
+  "How many people, cars and trucks will be here?",
+  "Which rooms or areas will they use, and what's off-limits?",
+  "Will anything be moved, painted or changed? Who puts it back?",
+  "What's the location fee, and when is it paid?",
+  "Is the production insured, and will you be named on the certificate?",
+  "Do they need a city permit, and have they got it?",
+  "Who do you call on shoot days if something goes wrong?",
+];
+---
+
+<Base
+  title="Filming & Your Property"
+  description="Productions are always looking for homes, farms, shops and main streets. Here's what to expect if a scout knocks on your door."
+  active="office"
+>
+  <section class="onb hero">
+    <div class="hero__text stack gap-5">
+      <nav aria-label="Breadcrumb" class="small crumbs">
+        <a href="/film-office">Film Office</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Filming &amp; your property</span>
+      </nav>
+      <h1 class="display hero__title">Filming &amp; Your Property</h1>
+      <p class="lead">
+        Productions are always looking for homes, farms, shops and main streets. Here's what to expect if a scout knocks on your door.
+      </p>
+      <div><a class="btn" href="#list">List your property</a></div>
+    </div>
+    <Image
+      class="hero__img"
+      src={marquee}
+      alt="A downtown storefront lit up at night"
+      widths={[480, 800, 1440]}
+      sizes="(min-width: 900px) 50vw, 100vw"
+      loading="eager"
+    />
+  </section>
+
+  <section class="sec" aria-label="Who you'll meet">
+    <div class="wrap cols2" style="gap: 48px">
+      {
+        roles.map((role) => (
+          <div class="stack gap-4 topline">
+            <h2 class="h2">{role.question}</h2>
+            <p class="body">{role.answer}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <div class="band">
+    <div class="wrap"><h2 class="bt">Questions to Ask Before You Say Yes</h2></div>
+  </div>
+  <section class="ask" aria-label="Questions">
+    <div class="wrap">
+      <ul class="qs">
+        {
+          questions.map((question) => (
+            <li>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 1.7-2.5 2-2.5 4M12 17h.01"></path></svg>
+              {question}
+            </li>
+          ))
+        }
+      </ul>
+      <p class="body" style="margin-top: 32px">
+        Not sure about an offer? <a href="/contact">Call the Film Office</a> at <a href={telHref(site.filmOffice.phone)}>{site.filmOffice.phone}</a> and
+        we'll talk it through.
+      </p>
+    </div>
+  </section>
+
+  <section id="list" class="sec bg-blue-soft" aria-labelledby="lst">
+    <div class="wrap g12 items-start">
+      <div class="s4 stack gap-4">
+        <p class="eb mu">For property owners</p>
+        <h2 id="lst" class="h2">List your location</h2>
+        <p class="body">Add your property to the regional location files scouts search. We'll be in touch to confirm it's been added.</p>
+        <Image class="cover" style="--h: 200px; margin-top: 16px" src={lakeBluffs} alt="" widths={[400, 800]} sizes="(min-width: 900px) 384px, 100vw" />
+      </div>
+      <div class="s7 at6 bg-raised formbox">
+        <WixForm form="listProperty" submitLabel="Submit my location" />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Split hero: text on navy, picture to the edge of the screen. */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero__text {
+    padding: 56px var(--gutter) 48px;
+    justify-content: center;
+  }
+  .hero__title {
+    font-size: clamp(40px, 5.6vw, 64px);
+  }
+  .hero :global(.hero__img) {
+    display: block;
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+  }
+  @media (min-width: 900px) {
+    .hero {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      min-height: 520px;
+    }
+    .hero__text {
+      /* Lines the text up with the page container: 100% here is half the screen. */
+      padding: 64px 64px 64px max(var(--gutter), calc(100% - var(--container) / 2));
+    }
+    .hero :global(.hero__img) {
+      height: 100%;
+      min-height: 520px;
+    }
+  }
+  .topline {
+    padding-top: 24px;
+    border-top: 3px solid var(--toff-blue);
+  }
+  .ask {
+    padding-block: 40px var(--section);
+  }
+  .qs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 48px;
+  }
+  .qs li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding-block: 18px;
+    border-bottom: 1px solid var(--line);
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .qs svg {
+    flex-shrink: 0;
+    color: var(--toff-blue);
+  }
+  @media (min-width: 760px) {
+    .qs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .formbox {
+    padding: clamp(20px, 4vw, 40px);
+  }
+</style>

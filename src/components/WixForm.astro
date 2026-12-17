@@ -1,0 +1,44 @@
+---
+// A form from the Wix dashboard, drawn with this site's styles.
+//   <WixForm form="contact" />
+// `form` is a key from src/data/forms.ts. The fields, validation, thank-you message and
+// where submissions go are all controlled in Wix; this component never names a field.
+// While a form has no Wix ID yet, visitors get an "email us" notice instead.
+import { forms, type FormKey } from "../data/forms";
+import { mailHref } from "../data/site";
+
+interface Props {
+  form: FormKey;
+  /** "inline" puts the fields and button on one row (newsletter boxes). */
+  layout?: "stacked" | "inline";
+  /** Button text when the Wix form does not set one. */
+  submitLabel?: string;
+}
+const { form, layout = "stacked", submitLabel = "Send" } = Astro.props;
+const config = forms[form];
+---
+
+{
+  config.wixFormId ? (
+    <div class="wix-form" data-wix-form={config.wixFormId} data-layout={layout} data-submit-label={submitLabel} data-fallback-email={config.fallbackEmail}>
+      <div class="skeleton" role="status" aria-label="Loading form" />
+      <noscript>
+        <p class="small">
+          This form needs JavaScript. You can also email <a href={mailHref(config.fallbackEmail)}>{config.fallbackEmail}</a>.
+        </p>
+      </noscript>
+    </div>
+  ) : (
+    <div class="notice" data-form-pending={form}>
+      <p class="notice__title">Online form coming soon</p>
+      <p>
+        To {config.purpose}, email <a href={mailHref(config.fallbackEmail)}>{config.fallbackEmail}</a> and we'll get back to you.
+      </p>
+    </div>
+  )
+}
+
+<script>
+  import { mountWixForms } from "../scripts/wix-form";
+  mountWixForms();
+</script>

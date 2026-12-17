@@ -1,0 +1,33 @@
+---
+// The navy band at the top of most pages: eyebrow, big title, intro, and optional buttons.
+//   <PageHead eyebrow="The Venue" title="Book the venue" lead="…">
+//     <a class="btn" href="…">Primary</a>   ← optional, shown on the right
+//   </PageHead>
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  /** Use the smaller page-title size instead of the display size. */
+  compact?: boolean;
+}
+const { eyebrow, title, lead, compact = false } = Astro.props;
+const hasActions = Astro.slots.has("default");
+---
+
+<section class="onb pagehead">
+  <div class="wrap g12 items-end">
+    <div class={`stack gap-5 ${hasActions ? "s7" : "s9"}`}>
+      <slot name="crumbs" />
+      {eyebrow && <p class="eb eb--gold">{eyebrow}</p>}
+      <h1 class={compact ? "h1" : "display"} set:html={title} />
+      {lead && <p class="lead" style="max-width: 600px">{lead}</p>}
+    </div>
+    {
+      hasActions && (
+        <div class="s4 at9 stack gap-4" style="align-items: flex-start">
+          <slot />
+        </div>
+      )
+    }
+  </div>
+</section>

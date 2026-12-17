@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" preserveAspectRatio="xMidYMid slice">
+<defs><radialGradient id="scr" cx="800" cy="330" r="700" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3a3aa6" stop-opacity="0.6"/><stop offset="1" stop-color="#3a3aa6" stop-opacity="0"/></radialGradient><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></defs>
+
+<rect width="1600" height="1000" fill="#06062e"/><rect width="1600" height="1000" fill="url(#scr)"/>
+<rect x="420" y="110" width="760" height="430" fill="#e6e6f5"/><rect x="420" y="110" width="760" height="430" fill="#010188" opacity="0.15"/>
+<g fill="#010188"><rect x="480" y="170" width="190" height="130"/><rect x="705" y="170" width="190" height="130"/><rect x="930" y="170" width="190" height="130"/></g>
+<g fill="#cfb53b"><rect x="480" y="340" width="640" height="14"/><rect x="480" y="372" width="420" height="14"/><rect x="480" y="404" width="520" height="14"/></g>
+<path d="M500 180 L560 250 L600 210 L660 290 L490 290Z" fill="#cfb53b" opacity="0.7"/>
+<g fill="#02021c"><rect x="0" y="700" width="1600" height="300"/><rect x="120" y="640" width="1360" height="30"/><rect x="60" y="780" width="1480" height="34"/>
+<circle cx="260" cy="610" r="32"/><path d="M216 700 Q 216 640 260 640 Q 304 640 304 700Z"/>
+<circle cx="520" cy="604" r="34"/><path d="M472 700 Q 472 636 520 636 Q 568 636 568 700Z"/>
+<circle cx="820" cy="612" r="31"/><path d="M778 700 Q 778 644 820 644 Q 862 644 862 700Z"/>
+<circle cx="1100" cy="606" r="33"/><path d="M1054 700 Q 1054 638 1100 638 Q 1146 638 1146 700Z"/>
+<circle cx="1350" cy="610" r="32"/><path d="M1306 700 Q 1306 642 1350 642 Q 1394 642 1394 700Z"/>
+<circle cx="380" cy="742" r="40"/><circle cx="700" cy="736" r="42"/><circle cx="1000" cy="744" r="40"/><circle cx="1260" cy="738" r="42"/></g><rect width="1600" height="1000" filter="url(#grain)" opacity="0.08"/>
+</svg>

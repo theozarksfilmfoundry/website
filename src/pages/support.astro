@@ -1,0 +1,254 @@
+---
+import Base from "../layouts/Base.astro";
+import { Image } from "astro:assets";
+import { site, mailHref } from "../data/site";
+import audience from "../assets/illustrations/screening-audience.svg";
+
+const builds = [
+  { title: "Serve", text: "Support for filmmakers at every level, from first short to first feature." },
+  { title: "Connect", text: "Mixers, screenings and a community calendar that bring the industry and the public together." },
+  { title: "Build", text: "Industry-standard gear, a stage and edit space, so filmmaking here doesn't need a trip to LA." },
+  { title: "Educate", text: "Workshops taught by working crew, open to anyone who wants to learn." },
+];
+
+// What each gift size pays for. The figures still need confirming by the organisation.
+const gifts = [
+  { amount: "$25", impact: "Covers a student’s seat in a beginner workshop." },
+  { amount: "$50", impact: "Keeps the lights and projector on for a free community screening." },
+  { amount: "$100", impact: "Buys lavalier mics and batteries for student shoots." },
+  { amount: "$250", impact: "Funds a full scholarship for a production assistant certification." },
+];
+
+const ways = [
+  { eyebrow: "In person", title: "Give your time", text: "Volunteer at events, on committees or on community projects.", link: "Volunteer", href: "/get-involved" },
+  { eyebrow: "Advertise", title: "Spread the word", text: "Advertise in the newsletter and at screenings, and reach local creatives.", link: "Ask about ads", href: "/contact" },
+  { eyebrow: "Equipment", title: "Donate gear", text: "Cameras, lights, sound and edit gear help make filmmaking more accessible.", link: "Offer equipment", href: "/contact" },
+  { eyebrow: "Financial", title: "Sponsor us", text: "Put your business behind film in the Ozarks, all year or for one event.", link: "See sponsorships", href: "#sponsor" },
+];
+
+// Eight empty slots until sponsor logos are supplied.
+const sponsors = Array.from({ length: 8 }, () => "[Sponsor logo]");
+---
+
+<Base
+  title="Support Us"
+  description="We're a 501(c)(3) nonprofit. Your gift pays for hands-on training, gear filmmakers can use, and film programs that are open to everyone."
+  active="involved"
+>
+  <section class="onb hero">
+    <div class="wrap hero__inner">
+      <div class="hero__text stack gap-5">
+        <p class="eb eb--gold">Support Us</p>
+        <h1 class="display hero__title">Keep the Cameras Rolling in the Ozarks</h1>
+        <p class="lead">
+          We're a 501(c)(3) nonprofit. Your gift pays for hands-on training, gear filmmakers can use, and film programs that are open
+          to everyone.
+        </p>
+        <div class="row"><a class="btn" href="#give">Donate now</a><a class="btn btn2" href="#sponsor">Become a sponsor</a></div>
+      </div>
+    </div>
+    <div class="hero__media">
+      <Image class="cover" style="--h: 100%" src={audience} alt="An audience in the dark, watching a local film on the big screen" widths={[800, 1440, 2000]} sizes="100vw" loading="eager" />
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="builds">
+    <div class="wrap stack gap-12">
+      <div class="stack gap-3" style="max-width: 760px">
+        <p class="eb mu">Where it goes</p>
+        <h2 id="builds" class="h2">A strong film culture makes life better for every Ozarkian. Here's how your gift builds it.</h2>
+      </div>
+      <div class="cols4">
+        {
+          builds.map((b) => (
+            <div class="build">
+              <h3 class="h3">{b.title}</h3>
+              <p class="body">{b.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="give" class="sec bg-gold-soft" aria-labelledby="gh">
+    <div class="wrap g12 items-start">
+      <div class="s5 stack gap-4">
+        <h2 id="gh" class="h2">Make a gift</h2>
+        <p class="body">
+          Gifts are processed securely by the Community Foundation of the Ozarks, which holds our fund. You'll get a tax receipt by
+          email.
+        </p>
+        <p class="small mu">Prefer to give by check or stock? <a href="/contact">Contact us</a>.</p>
+      </div>
+      <!-- Online giving is not connected yet, so this box shows the gift sizes as information and the button opens an email. -->
+      <div class="s6 at7 give stack gap-6">
+        <ul class="row gap-2 give__freq" aria-label="Frequency">
+          <li class="tag tag--grey">One time</li>
+          <li class="tag tag--grey">Monthly</li>
+        </ul>
+        <dl class="give__amounts" aria-label="Amount">
+          {
+            gifts.map((g) => (
+              <div class="give__row">
+                <dt>{g.amount}</dt>
+                <dd class="body">{g.impact}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="small mu">[Confirm impact figures]</p>
+        <a class="btn" href={mailHref(site.foundry.email)}>Email us to give</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="ways">
+    <div class="wrap stack" style="--gap: 40px">
+      <h2 id="ways" class="h2">More ways to give</h2>
+      <div class="cols4">
+        {
+          ways.map((w) => (
+            <div class="card">
+              <div class="card__body">
+                <p class="eb mu">{w.eyebrow}</p>
+                <h3 class="h3">{w.title}</h3>
+                <p class="body">{w.text}</p>
+                <a class="more" href={w.href}>
+                  {w.link}
+                </a>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <div class="band">
+    <div class="wrap"><h2 class="bt">Thank You to Our Sponsors</h2></div>
+  </div>
+  <section id="sponsor" class="sec" style="padding-top: 56px" aria-label="Sponsors">
+    <div class="wrap stack" style="--gap: 40px">
+      <ul class="cols4 sponsors">
+        {sponsors.map((s) => <li class="spn">{s}</li>)}
+      </ul>
+      <div class="between bg-blue-soft cta">
+        <div class="stack gap-2" style="flex: 1 1 320px">
+          <h2 class="h3">Become a sponsor</h2>
+          <p class="body">
+            Annual and event sponsorships put your name on screen, in the newsletter and in front of the region's creative community.
+          </p>
+        </div>
+        <a class="btn" href="/contact">Get the sponsor packet</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hero: navy text panel on the left, the illustration showing on the right (below the text on phones). */
+  .hero {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero__inner {
+    position: relative;
+    z-index: 2;
+    padding-block: 56px 48px;
+  }
+  .hero__title {
+    font-size: clamp(40px, 5.2vw, 64px);
+  }
+  .hero__media {
+    height: 220px;
+  }
+  @media (min-width: 1024px) {
+    .hero {
+      min-height: 560px;
+    }
+    .hero__inner {
+      padding-block: 96px;
+    }
+    .hero__text {
+      width: min(560px, 51.4vw - 2 * var(--gutter));
+    }
+    .hero__media {
+      position: absolute;
+      inset: 0;
+      height: auto;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      inset: 0 auto 0 0;
+      width: 51.4%;
+      background: var(--toff-blue);
+    }
+  }
+
+  .build {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 20px;
+    border-top: 3px solid var(--toff-gold);
+  }
+
+  .give {
+    background: var(--paper);
+    padding: clamp(24px, 4vw, 40px);
+  }
+  .give__freq {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .give__amounts {
+    display: flex;
+    flex-direction: column;
+  }
+  .give__row {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 16px;
+    align-items: baseline;
+    padding-block: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .give__row:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .give__row dt {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--toff-blue);
+  }
+
+  .sponsors {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 16px;
+  }
+  .spn {
+    min-height: 96px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-align: center;
+    color: var(--text-muted);
+  }
+  .cta {
+    padding: clamp(24px, 4vw, 32px);
+    align-items: center;
+  }
+</style>

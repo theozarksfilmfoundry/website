@@ -1,0 +1,329 @@
+---
+import Base from "../layouts/Base.astro";
+import { Image } from "astro:assets";
+import mixerStringLights from "../assets/illustrations/mixer-string-lights.svg";
+import infoTable from "../assets/photos/info-table.jpg";
+import toffMark from "../assets/brand/toff-mark.png";
+
+// Membership tiers. Prices are placeholders ([$]) until the organisation confirms them.
+const tiers = [
+  {
+    name: "Student",
+    price: "[$]",
+    benefits: ["Member pricing on workshops", "Regional crew list", "Project and crew-call emails"],
+    cta: "Join as a student",
+    popular: false,
+  },
+  {
+    name: "Filmmaker",
+    price: "[$]",
+    benefits: ["Everything in Student", "Member rates on venue rentals", "List your projects on the site"],
+    cta: "Join as a filmmaker",
+    popular: true,
+  },
+  {
+    name: "Supporter",
+    price: "[$]",
+    benefits: ["Everything in Filmmaker", "Two Showcase passes a year", "Your name in the annual report"],
+    cta: "Join as a supporter",
+    popular: false,
+  },
+];
+---
+
+<Base
+  title="Get Involved"
+  description="Film in the Ozarks is built by volunteers, members and neighbors. Volunteer, join the Foundry or lend your expertise on the Creative Council."
+  active="involved"
+>
+  <section class="onb hero">
+    <div class="wrap">
+      <div class="hero__copy stack gap-5">
+        <p class="eb eb--gold">Get Involved</p>
+        <h1 class="display hero__title">There's a Place for You at the Foundry.</h1>
+        <p class="lead">Film in the Ozarks is built by volunteers, members and neighbors. Pick the way in that fits your time.</p>
+        <div class="row gap-3">
+          <a class="btn" href="#vol">Volunteer</a>
+          <a class="btn btn2" href="#join">Join the Foundry</a>
+          <a class="btn btn2" href="#council">Creative Council</a>
+        </div>
+      </div>
+    </div>
+    <Image class="hero__img" src={mixerStringLights} alt="Local filmmakers talking under string lights at a Foundry mixer" loading="eager" />
+  </section>
+
+  <section id="vol" class="sec" aria-labelledby="vh">
+    <div class="wrap g12" style="row-gap: 56px">
+      <div class="s5 stack gap-4">
+        <p class="eb mu">Volunteer</p>
+        <h2 id="vh" class="h2">Help run the show</h2>
+        <p class="body">
+          Volunteers make every workshop, screening and mixer happen. No film experience needed, just a few hours and a good attitude.
+        </p>
+        <figure class="stack" style="--gap: 10px; margin-top: 16px">
+          <Image
+            class="cover"
+            style="--h: 340px"
+            src={infoTable}
+            alt="A TOFF and Southwest Missouri Film Office info table with flyers, sign-up QR codes and a Film Office banner"
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 900px) 486px, 100vw"
+          />
+          <figcaption class="small mu">Volunteers keep our info table running at community events across the region.</figcaption>
+        </figure>
+      </div>
+      <div class="s6 at7 cols2" style="row-gap: 40px; align-content: center">
+        <div class="stack gap-2">
+          <h3 class="h3 h3--sm">Event crew</h3>
+          <p class="body mu">Check-in, tickets, setup and teardown at workshops and mixers, and staffing our info table at community events.</p>
+        </div>
+        <div class="stack gap-2">
+          <h3 class="h3 h3--sm">Venue &amp; screenings</h3>
+          <p class="body mu">House management, projection and concessions in Studio 1.</p>
+        </div>
+        <div class="stack gap-2">
+          <h3 class="h3 h3--sm">Committees</h3>
+          <p class="body mu">Programming, fundraising and outreach, a few hours a month.</p>
+        </div>
+        <div class="stack gap-2">
+          <h3 class="h3 h3--sm">Workdays</h3>
+          <p class="body mu">Build, paint and fix up the Foundry alongside other members.</p>
+        </div>
+      </div>
+
+      <div class="vsteps bg-gold-soft">
+        <div class="vstep">
+          <span class="n" aria-hidden="true">1</span>
+          <div class="stack gap-1">
+            <h3 class="h3 h3--sm">Sign up</h3>
+            <p class="body">Create your volunteer login on POINT.</p>
+          </div>
+        </div>
+        <div class="vstep">
+          <span class="n" aria-hidden="true">2</span>
+          <div class="stack gap-1">
+            <h3 class="h3 h3--sm">Attend training</h3>
+            <!-- The design showed a specific training date here. Dates live in Wix Events, so this links to the calendar. -->
+            <p class="body">Next session: <a href="/events">Events calendar</a></p>
+          </div>
+        </div>
+        <div class="vstep">
+          <span class="n" aria-hidden="true">3</span>
+          <div class="stack gap-1">
+            <h3 class="h3 h3--sm">Pick your shifts</h3>
+            <p class="body">Choose events that fit your schedule.</p>
+          </div>
+        </div>
+        <div class="stack gap-2" style="align-items: flex-start">
+          <!-- TODO: replace href with the organisation's POINT volunteer sign-up address, and add target="_blank" rel="noopener". -->
+          <a class="btn" href="/get-involved#vol">
+            Sign up on POINT
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"></path></svg>
+          </a>
+          <p class="small mu">Opens POINT in a new tab</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band">
+    <div class="wrap"><h2 class="bt">Membership</h2></div>
+  </div>
+  <section id="join" class="sec" aria-labelledby="jh" style="padding-top: 64px">
+    <div class="wrap stack" style="--gap: 40px">
+      <div class="between">
+        <div class="stack gap-3" style="max-width: 680px">
+          <h2 id="jh" class="h2">Join the Foundry</h2>
+          <p class="body">
+            Members keep the lights on and get closer to the work: member pricing on classes, a spot on the regional crew list, and first word on
+            projects.
+          </p>
+        </div>
+        <!-- TODO: point "Sign in" and the three "Join as…" buttons at the membership sign-up once it exists. -->
+        <p class="small mu">Already a member? <a href="/get-involved#join">Sign in</a></p>
+      </div>
+      <div class="cols3 tiers">
+        {
+          tiers.map((tier) => (
+            <article class:list={["tier", { "tier--popular": tier.popular }]}>
+              {tier.popular && <span class="tag tier__flag">Most popular</span>}
+              <h3 class="h3">{tier.name}</h3>
+              <p>
+                <span class="h2">{tier.price}</span>
+                <span class="body mu"> / year</span>
+              </p>
+              <ul class="ul ck">
+                {tier.benefits.map((benefit) => (
+                  <li>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10" /></svg>
+                    {benefit}
+                  </li>
+                ))}
+              </ul>
+              <a class:list={["btn", { btn2: !tier.popular }]} href="/get-involved#join" style="margin-top: auto">{tier.cta}</a>
+            </article>
+          ))
+        }
+      </div>
+      <p class="small mu">Tiers and benefits are placeholders until membership levels are confirmed.</p>
+    </div>
+  </section>
+
+  <section id="council" class="onb sec" aria-labelledby="ch">
+    <div class="wrap g12 items-center">
+      <div class="s6 stack gap-4">
+        <p class="eb eb--gold">Creative Council</p>
+        <h2 id="ch" class="h2">Lend your expertise, not your weekends</h2>
+        <p class="body">
+          The Creative Council is a network of industry professionals, community leaders and creatives from local nonprofits, the arts, business and
+          government. It's for people who care about film here but can't commit to a board seat.
+        </p>
+        <p class="body">
+          Members answer the occasional survey, weigh in on industry initiatives, and help at events through networking and advocacy.
+        </p>
+        <div class="row"><a class="btn" href="/contact">Ask about joining</a></div>
+      </div>
+      <Image class="s3 at9 mark" src={toffMark} alt="" widths={[240, 480, 600]} sizes="(min-width: 900px) 282px, 240px" />
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="sub">
+    <div class="wrap between" style="align-items: center">
+      <div class="stack gap-3" style="max-width: 760px">
+        <h2 id="sub" class="h2">Have a project, event or film?</h2>
+        <p class="body">Post a job, add your event to the community calendar, submit to the Showcase or join the crew list.</p>
+      </div>
+      <a class="btn" href="/submit">Go to submissions</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hero: the illustration fills the band and a navy block covers the left half behind the text.
+     On phones the illustration sits below the text instead. */
+  .hero {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero .wrap {
+    position: relative;
+    z-index: 1;
+  }
+  .hero__copy {
+    padding-block: 56px 48px;
+  }
+  .hero__title {
+    font-size: clamp(40px, 5.6vw, 64px);
+  }
+  .hero :global(.hero__img) {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+  }
+  @media (min-width: 900px) {
+    .hero {
+      min-height: 560px;
+      display: flex;
+      align-items: center;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 51.4%;
+      background: var(--toff-blue);
+      z-index: 1;
+    }
+    .hero__copy {
+      width: calc(50% - 40px);
+      max-width: 560px;
+      padding-block: 88px;
+    }
+    .hero :global(.hero__img) {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+    }
+  }
+
+  /* The three volunteer steps plus the sign-up button, on a gold-soft panel. */
+  .vsteps {
+    padding: 24px;
+    display: grid;
+    gap: 32px;
+    align-items: center;
+  }
+  @media (min-width: 640px) {
+    .vsteps {
+      padding: 40px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .vsteps {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    }
+  }
+  .vstep {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .n {
+    width: 40px;
+    height: 40px;
+    border-radius: 9999px;
+    background: var(--toff-gold);
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  /* Membership tiers. */
+  .tiers {
+    padding-top: 14px;
+    row-gap: 38px;
+  }
+  .tier {
+    position: relative;
+    border: 1px solid var(--line);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .tier--popular {
+    border: 2px solid var(--toff-blue);
+  }
+  .tier__flag {
+    position: absolute;
+    top: -14px;
+    left: 32px;
+    background: var(--toff-blue);
+    color: #fff;
+  }
+  .ul.ck {
+    gap: 10px;
+  }
+  .ul.ck li {
+    gap: 10px;
+    line-height: 1.45;
+  }
+  .ul.ck li > svg {
+    color: var(--success);
+  }
+
+  /* The TOFF mark on a white tile. */
+  #council :global(.mark) {
+    width: 100%;
+    max-width: 282px;
+    height: auto;
+    background: #fff;
+    padding: 32px;
+  }
+</style>

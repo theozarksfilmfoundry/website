@@ -1,0 +1,300 @@
+---
+import Base from "../../layouts/Base.astro";
+import { site, telHref } from "../../data/site";
+
+const office = site.filmOffice;
+
+// The "On this page" menu. `id` must match the id of a section below.
+const toc: { id: string; label: string }[] = [
+  { id: "loc", label: "Location permits" },
+  { id: "local", label: "City & county permits" },
+  { id: "mc", label: "Motor carrier permits" },
+  { id: "trip", label: "72-hour & trip permits" },
+  { id: "os", label: "Oversize & overweight" },
+  { id: "fuel", label: "Fuel permits: diesel" },
+  { id: "tax", label: "Tax rates" },
+  { id: "credit", label: "Missouri tax credit" },
+];
+
+// City & county permits. Square brackets mark facts still to be confirmed.
+const localPermits: { jurisdiction: string; permit: string; leadTime: string }[] = [
+  { jurisdiction: "City of Springfield", permit: "Special event / film permit", leadTime: "[10 business days]" },
+  { jurisdiction: "Greene County", permit: "[Permit name]", leadTime: "[Lead time]" },
+  { jurisdiction: "Christian County", permit: "[Permit name]", leadTime: "[Lead time]" },
+  { jurisdiction: "Branson", permit: "[Permit name]", leadTime: "[Lead time]" },
+];
+
+// Short-term permits for out-of-state vehicles.
+const tripPermits: { permit: string; covers: string; fee: string }[] = [
+  { permit: "72-hour reciprocity", covers: "Unregistered out-of-state vehicles for 72 hours", fee: "[Fee]" },
+  { permit: "Trip permit", covers: "A single trip into or through Missouri", fee: "[Fee]" },
+];
+
+// Tax rates.
+const taxRates: { tax: string; rate: string; notes: string }[] = [
+  { tax: "State sales tax", rate: "4.225%", notes: "Plus local sales tax, which varies by city and county" },
+  { tax: "Gasoline tax", rate: "[¢ per gallon]", notes: "Collected at the pump" },
+  { tax: "Hotel tax", rate: "[Rate]", notes: "Set locally; Springfield and Branson differ" },
+  { tax: "Corporate income tax", rate: "[Rate]", notes: "On Missouri-source income" },
+  { tax: "Personal income tax", rate: "[Top rate]", notes: "Nonresident cast and crew may owe on Missouri wages" },
+];
+---
+
+<Base
+  title="Permits, Fees & Taxes"
+  description="What you'll need to shoot legally in Southwest Missouri, from a city location permit to fuel permits for your trucks."
+  active="office"
+>
+  <section class="onb pagehead">
+    <div class="wrap stack gap-4">
+      <nav aria-label="Breadcrumb" class="small crumbs">
+        <a href="/film-office">Film Office</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Permits, fees &amp; taxes</span>
+      </nav>
+      <h1 class="h1">Permits, Fees &amp; Taxes</h1>
+      <p class="lead" style="max-width: 760px">What you'll need to shoot legally in Southwest Missouri, from a city location permit to fuel permits for your trucks.</p>
+      <p class="small mu">Last reviewed [Sep 2026]. Rules change; confirm with the issuing agency before you shoot.</p>
+    </div>
+  </section>
+
+  <section class="sec sec--sm">
+    <div class="wrap g12 items-start">
+      <nav class="s3 stack gap-3 side" aria-label="On this page">
+        <p class="eb mu" style="padding-left: 19px">On this page</p>
+        <ul class="toc" data-toc>
+          {
+            toc.map((item, i) => (
+              <li>
+                <a href={`#${item.id}`} aria-current={i === 0 ? "true" : undefined}>{item.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="bg-blue-soft stack gap-3 cta">
+          <p class="body"><strong>Not registered yet?</strong> Start there and we'll walk you through every permit you need.</p>
+          <a class="btn" href="/film-office/register">Register a production</a>
+        </div>
+      </nav>
+
+      <article class="stack gap-12 guide">
+        <section id="loc" class="psec">
+          <h2 class="h2">Location permits</h2>
+          <p class="body">Filming on public property, like streets, sidewalks, parks and public buildings, needs a permit from the city or county that owns it. Filming on private property needs the owner's written permission, and may still need a city permit if you affect traffic, parking or neighbors.</p>
+          <p class="body">In Springfield, the process runs through the city. Our <a href="/film-office/locations">location manager toolbox</a> has the step-by-step walkthrough and a sample scouting letter.</p>
+        </section>
+
+        <section id="local" class="psec">
+          <h2 class="h2">City &amp; county permits</h2>
+          <div role="note" class="notice notice--warning note">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2L12 3z"></path><path d="M12 10v5M12 18h.01"></path></svg>
+            <p class="body"><strong>Being updated:</strong> we're confirming requirements for cities and counties outside Springfield. Until this section is complete, call the Film Office at <a href={telHref(office.phone)}>{office.phone}</a> before you shoot.</p>
+          </div>
+          <table class="cs cs--stack">
+            <thead><tr><th scope="col">Jurisdiction</th><th scope="col">Permit</th><th scope="col">Lead time</th></tr></thead>
+            <tbody>
+              {
+                localPermits.map((row) => (
+                  <tr>
+                    <th scope="row">{row.jurisdiction}</th>
+                    <td data-label="Permit">{row.permit}</td>
+                    <td data-label="Lead time">{row.leadTime}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </section>
+
+        <section id="mc" class="psec">
+          <h2 class="h2">Motor carrier permits</h2>
+          <p class="body">Production trucks and trailers used commercially in Missouri fall under MoDOT Motor Carrier Services. Vehicles based in another state may need registration, a trip permit, or both, depending on weight and how long you're here.</p>
+          <p class="body"><a href="https://www.modot.org">MoDOT Motor Carrier Services</a> · [phone]</p>
+        </section>
+
+        <section id="trip" class="psec">
+          <h2 class="h2">72-hour reciprocity &amp; trip permits</h2>
+          <p class="body">Out-of-state commercial vehicles that aren't registered in Missouri can buy a short-term permit instead of full registration. Buy it before the vehicle enters the state.</p>
+          <table class="cs cs--stack">
+            <thead><tr><th scope="col">Permit</th><th scope="col">Covers</th><th scope="col">Fee</th></tr></thead>
+            <tbody>
+              {
+                tripPermits.map((row) => (
+                  <tr>
+                    <th scope="row">{row.permit}</th>
+                    <td data-label="Covers">{row.covers}</td>
+                    <td data-label="Fee">{row.fee}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </section>
+
+        <section id="os" class="psec">
+          <h2 class="h2">Oversize &amp; overweight</h2>
+          <p class="body">Generators, lighting trucks and camera cranes that exceed legal size or weight need a MoDOT oversize/overweight permit, with route restrictions and time-of-day limits.</p>
+        </section>
+
+        <section id="fuel" class="psec">
+          <h2 class="h2">Fuel permits: diesel</h2>
+          <p class="body">Diesel vehicles based out of state need either an IFTA license from their home state or a temporary Missouri fuel permit for the trip.</p>
+        </section>
+
+        <section id="tax" class="psec">
+          <h2 class="h2">Tax rates</h2>
+          <table class="cs cs--stack">
+            <thead><tr><th scope="col">Tax</th><th scope="col">Rate</th><th scope="col">Notes</th></tr></thead>
+            <tbody>
+              {
+                taxRates.map((row) => (
+                  <tr>
+                    <th scope="row">{row.tax}</th>
+                    <td data-label="Rate">{row.rate}</td>
+                    <td data-label="Notes">{row.notes}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+          <p class="small mu">Source: Missouri Department of Revenue. Confirm current rates before budgeting.</p>
+        </section>
+
+        <section id="credit" class="bg-gold-soft stack gap-4 credit">
+          <p class="eb mu">Incentive</p>
+          <h2 class="h2">Missouri Motion Media Production Tax Credit</h2>
+          <p class="body">Qualifying film, television and streaming productions can earn a state tax credit on qualified money spent in Missouri. Applications go through the Missouri Department of Economic Development.</p>
+          <div class="row">
+            <a class="btn" href="/contact">Ask us about eligibility</a>
+            <a class="strong" href="https://ded.mo.gov">Missouri DED program page</a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Highlight the "On this page" link for the section being read.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-toc] a")];
+  const byId = new Map(links.map((a) => [a.hash.slice(1), a]));
+  const setCurrent = (id: string) => {
+    for (const a of links) a.removeAttribute("aria-current");
+    byId.get(id)?.setAttribute("aria-current", "true");
+  };
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visible = entries.filter((e) => e.isIntersecting);
+      if (visible.length) setCurrent(visible[0].target.id);
+    },
+    { rootMargin: "-10% 0px -70% 0px" },
+  );
+  for (const id of byId.keys()) {
+    const el = document.getElementById(id);
+    if (el) observer.observe(el);
+  }
+  for (const a of links) a.addEventListener("click", () => setCurrent(a.hash.slice(1)));
+</script>
+
+<style>
+  .toc {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .toc a {
+    display: block;
+    padding: 10px 16px;
+    border-left: 3px solid var(--line);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 16px;
+  }
+  .toc a:hover {
+    border-left-color: var(--toff-gold);
+    background: var(--gold-soft);
+  }
+  .toc a[aria-current] {
+    border-left-color: var(--toff-blue);
+    color: var(--link);
+    font-weight: 700;
+  }
+  .cta {
+    margin-top: 24px;
+    padding: 20px;
+    align-items: flex-start;
+  }
+  @media (min-width: 900px) {
+    .side {
+      position: sticky;
+      top: 24px;
+    }
+    /* The guide starts at column 5 and spans 8 (global.css has no .at5). */
+    .g12 > .guide {
+      grid-column: 5 / span 8;
+    }
+  }
+
+  .guide > section {
+    scroll-margin-top: 24px;
+  }
+  .psec {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--line);
+  }
+  .credit {
+    padding: clamp(24px, 4vw, 32px);
+  }
+  .note {
+    flex-direction: row;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 20px;
+  }
+  .note svg {
+    flex-shrink: 0;
+    color: var(--warning);
+  }
+  .note strong {
+    color: var(--warning);
+  }
+
+  /* Row headings read as body text, not as spaced-caps column headings. */
+  .cs th,
+  .cs td {
+    padding: 14px 16px;
+  }
+  .cs tbody th {
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.4;
+    letter-spacing: 0;
+    text-transform: none;
+    vertical-align: top;
+    border-bottom: 1px solid var(--line);
+  }
+  .cs tbody tr:hover th {
+    background: var(--gold-soft);
+  }
+  @media (max-width: 760px) {
+    .cs tbody th,
+    .cs tbody td {
+      display: block;
+      padding: 4px 0;
+      border: 0;
+    }
+    .cs tbody tr:hover th,
+    .cs tbody tr:hover td {
+      background: none;
+    }
+    .cs tbody td::before {
+      content: attr(data-label) ": ";
+      color: var(--text-muted);
+    }
+  }
+</style>

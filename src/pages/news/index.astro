@@ -1,0 +1,167 @@
+---
+// The newsroom. Every post comes from Wix (dashboard → Blog) when the site is built.
+// To publish, edit or remove a post, do it in Wix, then rebuild the site.
+import Base from "../../layouts/Base.astro";
+import PostCard from "../../components/PostCard.astro";
+import WixForm from "../../components/WixForm.astro";
+import WixUnavailable from "../../components/WixUnavailable.astro";
+import { categoryOf, getNews, newsPath } from "../../lib/wix-content";
+import fallback from "../../assets/illustrations/clapperboard.svg";
+
+const { ok, posts, categories } = await getNews();
+const [featured, ...rest] = posts;
+const featuredCategory = featured && categoryOf(featured, categories);
+/** How many posts show before "Load more". */
+const PAGE = 9;
+---
+
+<Base title="News" description="Newsletters, press releases and spotlights on the people making film in the Ozarks, from the Foundry and the Film Office." active="news">
+  <section class="wrap stack gap-4 head">
+    <p class="eb mu">Newsroom</p>
+    <h1 class="display">News</h1>
+    <p class="lead" style="max-width: 720px">Newsletters, press releases and spotlights on the people making film in the Ozarks, from the Foundry and the Film Office.</p>
+  </section>
+
+  {
+    !ok ? (
+      <section class="wrap sec--sm"><WixUnavailable what="the news" /></section>
+    ) : !featured ? (
+      <section class="wrap sec--sm"><p class="lead">No posts yet. News, newsletters and spotlights will appear here.</p></section>
+    ) : (
+      <>
+        <section class="wrap" aria-label="Latest story" style="padding-top: 48px">
+          <article class="g12 bg-gold-soft feature">
+            <img class="s7 cover" style="--h: 420px" src={featured.coverUrl || fallback.src} alt={featured.coverAlt} decoding="async" />
+            <div class="s5 stack gap-4 feature__body">
+              <div class="row gap-3 items-center">
+                <span class="tag tag--green">Latest</span>
+                {featuredCategory && <span class="small mu">{featuredCategory.label}</span>}
+              </div>
+              <h2 class="h2"><a class="ttl" href={newsPath(featured.slug)}>{featured.title}</a></h2>
+              {featured.excerpt && <p class="body">{featured.excerpt}</p>}
+              <p class="small mu">
+                {[featured.authorName, featured.dateLabel, featured.minutesToRead > 0 && `${featured.minutesToRead} min read`].filter(Boolean).join(" · ")}
+              </p>
+            </div>
+          </article>
+        </section>
+
+        {rest.length > 0 && (
+          <section class="wrap stack gap-8 all" aria-labelledby="all">
+            <h2 id="all" class="sr-only">All posts</h2>
+            {categories.length > 1 && (
+              <div class="tabs" role="group" aria-label="Filter by category">
+                <button type="button" class="tab" aria-pressed="true" data-news-filter="">All</button>
+                {categories.map((c) => (
+                  <button type="button" class="tab" aria-pressed="false" data-news-filter={c.id}>{c.label}</button>
+                ))}
+              </div>
+            )}
+            <div class="cols3 grid" data-news-grid data-page={PAGE}>
+              {rest.map((post) => <PostCard post={post} category={categoryOf(post, categories)?.label} level={3} />)}
+            </div>
+            <p class="body" data-news-empty hidden>No posts in this category yet.</p>
+            <div class="row" style="justify-content: center">
+              <button type="button" class="btn btn2" data-news-more hidden>Load more posts</button>
+            </div>
+          </section>
+        )}
+      </>
+    )
+  }
+
+  <section class="bg-blue-soft sec--sm" aria-labelledby="nl">
+    <div class="wrap g12 items-center">
+      <div class="s6 stack gap-3">
+        <h2 id="nl" class="h2">Get the newsletter</h2>
+        <p class="body">One email a month: what's on, who's hiring and what's shooting in the Ozarks.</p>
+      </div>
+      <div class="s5 at8"><WixForm form="newsletter" layout="inline" submitLabel="Subscribe" /></div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Category tabs and "Load more". Without JavaScript every post simply shows.
+  const grid = document.querySelector<HTMLElement>("[data-news-grid]");
+  const more = document.querySelector<HTMLButtonElement>("[data-news-more]");
+  const empty = document.querySelector<HTMLElement>("[data-news-empty]");
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>("[data-news-filter]")];
+  const page = Number(grid?.dataset.page ?? 9);
+  let category = "";
+  let limit = page;
+
+  function apply(): void {
+    if (!grid) return;
+    let matching = 0;
+    for (const card of grid.querySelectorAll<HTMLElement>("[data-post-card]")) {
+      const matches = !category || (card.dataset.categories ?? "").split(" ").includes(category);
+      if (matches) matching += 1;
+      card.hidden = !matches || matching > limit;
+    }
+    if (more) more.hidden = matching <= limit;
+    if (empty) empty.hidden = matching > 0;
+  }
+
+  more?.addEventListener("click", () => {
+    limit += page;
+    apply();
+  });
+  for (const tab of tabs) {
+    tab.addEventListener("click", () => {
+      category = tab.dataset.newsFilter ?? "";
+      limit = page;
+      for (const other of tabs) other.setAttribute("aria-pressed", String(other === tab));
+      apply();
+    });
+  }
+  apply();
+</script>
+
+<style>
+  .head {
+    padding-top: 72px;
+  }
+  .feature {
+    row-gap: 0;
+    align-items: stretch;
+  }
+  .feature__body {
+    padding: 32px;
+    justify-content: center;
+  }
+  @media (min-width: 900px) {
+    .feature__body {
+      padding: 40px 40px 40px 16px;
+    }
+  }
+  .all {
+    padding-block: 64px 96px;
+  }
+  .grid {
+    row-gap: 48px;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--line);
+  }
+  .tab {
+    background: none;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1px;
+    padding: 14px 20px;
+    font: inherit;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+  .tab:hover {
+    color: var(--text);
+  }
+  .tab[aria-pressed="true"] {
+    color: var(--toff-blue);
+    border-bottom-color: var(--toff-blue);
+  }
+</style>

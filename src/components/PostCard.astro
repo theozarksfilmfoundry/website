@@ -1,0 +1,36 @@
+---
+// One news post in a grid: picture, category and date, title, excerpt. All from Wix.
+//   <PostCard post={post} category="Press Release" />
+import type { PostSummary } from "../lib/wix-content";
+import { newsPath } from "../lib/wix-content";
+import fallback from "../assets/illustrations/camera-lens.svg";
+
+interface Props {
+  post: PostSummary;
+  /** The post's category name, if it has one. */
+  category?: string;
+  /** Hide the excerpt (used in the compact "more news" strip). */
+  compact?: boolean;
+  level?: 2 | 3;
+}
+const { post, category, compact = false, level = 3 } = Astro.props;
+const Heading = `h${level}` as "h2" | "h3";
+const meta = [category, post.dateLabel].filter(Boolean).join(" · ");
+---
+
+<article class="stack gap-3" data-post-card data-categories={post.categoryIds.join(" ")}>
+  <img class="cover" style="--h: 220px" src={post.coverUrl || fallback.src} alt={post.coverAlt} loading="lazy" decoding="async" />
+  {meta && <p class="eb eb--sm mu">{meta}</p>}
+  <Heading class="h3 h3--sm"><a class="ttl" href={newsPath(post.slug)}>{post.title}</a></Heading>
+  {!compact && post.excerpt && <p class="body mu clamp">{post.excerpt}</p>}
+</article>
+
+<style>
+  .clamp {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>

@@ -1,0 +1,72 @@
+---
+// One event in a grid: picture, date badge, category, price, title, time and place.
+// Everything shown comes from the event in Wix.
+//   <EventCard event={event} />
+import type { EventSummary } from "../lib/wix-content";
+import { dateBadge, eventPath } from "../lib/wix-content";
+import fallback from "../assets/illustrations/clapperboard.svg";
+
+interface Props {
+  event: EventSummary;
+  /** Heading level for the title: 2 or 3. */
+  level?: 2 | 3;
+}
+const { event, level = 3 } = Astro.props;
+const badge = dateBadge(event);
+const Heading = `h${level}` as "h2" | "h3";
+const category = event.categories[0]?.name;
+const ended = event.status === "ENDED";
+---
+
+<article class="card ecard" data-event-card data-month={event.startDateIso.slice(0, 7)} data-categories={event.categories.map((c) => c.id).join(" ")}>
+  <div class="ecard__media">
+    <img class="cover" style="--h: 200px" src={event.imageUrl || fallback.src} alt="" loading="lazy" decoding="async" />
+    {
+      badge && (
+        <div class="ecard__date" aria-hidden="true">
+          <span class="eb eb--sm">{badge.month}</span>
+          <span class="ecard__day">{badge.day}</span>
+        </div>
+      )
+    }
+  </div>
+  <div class="card__body">
+    <div class="row gap-2 items-center">
+      {category && <span class="tag tag--gold">{category}</span>}
+      {!ended && (event.soldOut ? <span class="tag tag--grey">Sold out</span> : event.priceLabel && <span class="small">{event.priceLabel}</span>)}
+    </div>
+    <Heading class="h3 h3--sm"><a class="ttl" href={eventPath(event.slug)}>{event.title}</a></Heading>
+    <p class="small mu">
+      {event.dateLabel}
+      {event.locationName && <><br />{event.locationName}</>}
+    </p>
+  </div>
+</article>
+
+<style>
+  .ecard__media {
+    position: relative;
+  }
+  .ecard__date {
+    position: absolute;
+    left: 16px;
+    top: 16px;
+    min-width: 64px;
+    padding: 8px 10px 6px;
+    background: var(--toff-blue);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .ecard__date .eb {
+    color: #fff;
+  }
+  .ecard__day {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1;
+  }
+</style>

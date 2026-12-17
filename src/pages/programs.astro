@@ -1,0 +1,196 @@
+---
+import Base from "../layouts/Base.astro";
+import Arrow from "../components/Arrow.astro";
+import { Image } from "astro:assets";
+import workshopClassroom from "../assets/photos/workshop-classroom.jpg";
+import cameraDrumShoot from "../assets/photos/camera-drum-shoot.jpg";
+import warehouseFloor from "../assets/photos/warehouse-floor.jpg";
+import studioSeating from "../assets/photos/studio-1-seating.jpg";
+import classroomScreen from "../assets/illustrations/classroom-screen.svg";
+import screeningAudience from "../assets/illustrations/screening-audience.svg";
+import mixerStringLights from "../assets/illustrations/mixer-string-lights.svg";
+
+const cardSizes = "(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw";
+---
+
+<Base
+  title="Programs"
+  description="Classes taught by working crew, a path from your first set to paid work, and plenty of nights to meet the people you'll make films with."
+  active="events"
+>
+  <section class="onb hero">
+    <div class="wrap">
+      <div class="hero__copy stack gap-5">
+        <p class="eb eb--gold">Programs</p>
+        <h1 class="display">Learn the Craft. Meet Your Crew.</h1>
+        <p class="lead">
+          Classes taught by working crew, a path from your first set to paid work, and plenty of nights to meet the people you'll make films with.
+        </p>
+        <div class="row gap-4">
+          <a class="btn" href="/events">See upcoming classes</a>
+          <a class="btn btn2" href="/get-involved">Become a member</a>
+        </div>
+      </div>
+    </div>
+    <Image
+      class="hero__img"
+      src={workshopClassroom}
+      alt="An instructor teaches a workshop on the three stages of production"
+      widths={[480, 800, 1200, 1600]}
+      sizes="(min-width: 900px) 50vw, 100vw"
+      loading="eager"
+    />
+  </section>
+
+  <div class="band">
+    <div class="wrap"><h2 class="bt">Our Programs</h2></div>
+  </div>
+  <section class="sec" aria-label="Programs" style="padding-top: 64px">
+    <div class="wrap cols3" style="row-gap: 48px">
+      <article class="stack" style="--gap: 14px">
+        <Image
+          class="cover"
+          style="--h: 220px"
+          src={cameraDrumShoot}
+          alt="A camera operator with a shoulder-rigged cinema camera films a drummer in Studio 1"
+          widths={[400, 600, 800]}
+          sizes={cardSizes}
+        />
+        <p class="eb mu">Educate</p>
+        <h3 class="h3">Workshops</h3>
+        <p class="body">
+          Hands-on classes in production assistant work, cinematography, lighting, sound, storyboarding, editing and acting for camera. Most run on
+          Saturdays at the Foundry.
+        </p>
+        <a class="more" href="/events">Upcoming workshops<Arrow /></a>
+      </article>
+      <article class="stack" style="--gap: 14px">
+        <Image
+          class="cover"
+          style="--h: 220px"
+          src={warehouseFloor}
+          alt="A crew working a shoot on the Film Foundry warehouse floor"
+          widths={[400, 600, 800]}
+          sizes={cardSizes}
+        />
+        <p class="eb mu">Build</p>
+        <h3 class="h3">FilmCraft Development Initiative</h3>
+        <p class="body">
+          The FilmCraft Development Initiative is a structured path for people who want to work on local sets, from first class to crew call. It
+          starts with an orientation.
+        </p>
+        <a class="more" href="/events">Join the next FilmCraft orientation<Arrow /></a>
+      </article>
+      <article class="stack" style="--gap: 14px">
+        <Image class="cover" style="--h: 220px" src={classroomScreen} alt="A classroom facing a projection screen" />
+        <p class="eb mu">Educate · with Plotline</p>
+        <h3 class="h3">Plotline Intro Series</h3>
+        <p class="body">
+          With our partners at Plotline: Intro to Filmmaking and Intro to Video Editing, for anyone picking up a camera or an editor for the first
+          time.
+        </p>
+        <a class="more" href="/events">Next Plotline class<Arrow /></a>
+      </article>
+      <article class="stack" style="--gap: 14px">
+        <Image class="cover" style="--h: 220px" src={screeningAudience} alt="An audience watching local films" />
+        <p class="eb mu">Serve</p>
+        <h3 class="h3">Filmmakers Showcase</h3>
+        <p class="body">
+          Local films on the Studio 1 screen, with the people who made them in the room. Submit your short and we'll be in touch.
+        </p>
+        <a class="more" href="/submit">Submit your film<Arrow /></a>
+      </article>
+      <article class="stack" style="--gap: 14px">
+        <Image
+          class="cover"
+          style="--h: 220px"
+          src={studioSeating}
+          alt="Studio 1 set with rows of chairs facing the stage"
+          widths={[400, 600, 800]}
+          sizes={cardSizes}
+        />
+        <p class="eb mu">Connect</p>
+        <h3 class="h3">Creator Series</h3>
+        <p class="body">
+          Conversations with filmmakers and creators working in and from the region: how they got started, how they get paid, and what they'd do
+          differently.
+        </p>
+        <a class="more" href="/events">Next Creator Series talk<Arrow /></a>
+      </article>
+      <article class="stack" style="--gap: 14px">
+        <Image class="cover" style="--h: 220px" src={mixerStringLights} alt="Filmmakers talking under string lights" />
+        <p class="eb mu">Connect</p>
+        <h3 class="h3">Mixers &amp; Film Industry Weekend</h3>
+        <p class="body">
+          Monthly networking nights at spots around Springfield, and the Southwest MO Film Industry Weekend: a weekend of back-to-back workshops and
+          socials.
+        </p>
+        <a class="more" href="/events">Next mixer<Arrow /></a>
+      </article>
+    </div>
+  </section>
+
+  <!-- The design listed eight past events by name here. Events live in Wix, not in this code,
+       so this section links to the events calendar instead. -->
+  <section class="sec bg-blue-soft" aria-labelledby="past">
+    <div class="wrap g12 items-center">
+      <div class="s5 stack gap-4">
+        <p class="eb mu">Archive</p>
+        <h2 id="past" class="h2">Past events</h2>
+        <p class="body">A look back at what we've hosted. Missed one you wanted? Tell us and we'll bring it back.</p>
+        <div class="row"><a class="btn btn2" href="/contact">Request a class</a></div>
+      </div>
+      <div class="s6 at7">
+        <a class="more" href="/events">Events calendar<Arrow /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="teach">
+    <div class="wrap between" style="align-items: center">
+      <div class="stack gap-3" style="max-width: 720px">
+        <h2 id="teach" class="h2">Got something to teach?</h2>
+        <p class="body">
+          We're always looking for working crew, actors and editors to lead a class or a Creator Series talk. Pitch us your session.
+        </p>
+      </div>
+      <a class="btn" href="/submit">Pitch a class</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Navy title band with the photo filling the right half on wide screens, below the text on phones. */
+  .hero {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero__copy {
+    padding-block: 56px 48px;
+  }
+  .hero :global(.hero__img) {
+    display: block;
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+  }
+  @media (min-width: 900px) {
+    .hero {
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+    }
+    .hero__copy {
+      width: calc(50% - 40px);
+      max-width: 560px;
+      padding-block: 96px;
+    }
+    .hero :global(.hero__img) {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 50%;
+      height: 100%;
+    }
+  }
+</style>

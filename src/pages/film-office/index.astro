@@ -1,0 +1,311 @@
+---
+import Base from "../../layouts/Base.astro";
+import { Image } from "astro:assets";
+import crewSunset from "../../assets/illustrations/crew-sunset.svg";
+import { site, telHref, mailHref } from "../../data/site";
+
+const office = site.filmOffice;
+
+interface Step {
+  title: string;
+  text: string;
+  link: string;
+  href: string;
+}
+
+// The four "start here" steps, in order.
+const steps: Step[] = [
+  {
+    title: "Register your production",
+    text: "Tell us who you are, when you shoot and what you need. It's free and it opens every door below.",
+    link: "Register now",
+    href: "/film-office/register",
+  },
+  {
+    title: "Find your locations",
+    text: "Search the statewide database, or ask us to scout. We'll help with the scouting letter too.",
+    link: "Locations toolbox",
+    href: "/film-office/locations",
+  },
+  {
+    title: "Get your permits",
+    text: "City and county permits, motor carrier rules, fuel permits and taxes, all in one place.",
+    link: "Permits & fees",
+    href: "/film-office/permits",
+  },
+  {
+    title: "Hire local crew",
+    text: "Find crew, vendors and services based in the region through the production services database.",
+    link: "Crew & services",
+    href: "/film-office/locations",
+  },
+];
+
+interface Resource {
+  title: string;
+  text: string;
+  go: string;
+  href: string;
+}
+
+// The resource cards under the gold "Resources" band.
+const resources: Resource[] = [
+  {
+    title: "Permits, fees & taxes",
+    text: "Location, local, motor carrier and fuel permits, plus sales, hotel and income tax rates and the Missouri tax credit.",
+    go: "Read the guide",
+    href: "/film-office/permits",
+  },
+  {
+    title: "Location manager toolbox",
+    text: "The Springfield permitting walkthrough, the scouting letter and a map of Springfield and its communities.",
+    go: "Open the toolbox",
+    href: "/film-office/locations",
+  },
+  {
+    title: "Location database",
+    text: "Search Missouri's statewide database of film locations by type and region.",
+    go: "Search locations",
+    href: "/film-office/locations",
+  },
+  {
+    title: "Production services & crew",
+    text: "Missouri's database of crew, vendors and production services, plus the Foundry's regional crew list.",
+    go: "Find crew",
+    href: "/film-office/locations",
+  },
+  {
+    title: "For residents & property owners",
+    text: "What a location scout and manager do, what to ask before you say yes, and how to list your property.",
+    go: "Filming & your property",
+    href: "/film-office/residents",
+  },
+  {
+    title: "Film Office news",
+    text: "Announcements from the office and film news from across Missouri.",
+    go: "Read the news",
+    href: "/news",
+  },
+];
+
+// What the office does.
+const pillars = [
+  { title: "Educate", text: "Resources and training so local crew, businesses and officials are ready when a production calls." },
+  { title: "Facilitate", text: "A smooth production process: permits, locations and coordination with regional governments." },
+  { title: "Promote", text: "Showing the industry what the region offers, with reports on film's economic impact here." },
+];
+
+// Where film news from the rest of the state comes from. Posts themselves live in Wix (see /news).
+const newsSources = [
+  { title: "Missouri Film Office news", text: "State programs and the tax credit" },
+  { title: "KC Film Office", text: "Kansas City productions and crew calls" },
+  { title: "Film St. Louis", text: "St. Louis region news" },
+];
+---
+
+<Base
+  title="Film Office"
+  description="We help productions shoot here: permits, locations, local crew and services, and a film-friendly partner at every city hall."
+  active="office"
+>
+  <section class="onb hero">
+    <div class="wrap">
+      <div class="hero__copy stack gap-5">
+        <p class="eb eb--gold">Southwest Missouri Film Office</p>
+        <h1 class="display">Film in Southwest Missouri</h1>
+        <p class="lead">We help productions shoot here: permits, locations, local crew and services, and a film-friendly partner at every city hall.</p>
+        <div class="row">
+          <a class="btn" href="/film-office/register">Register your production</a>
+          <a class="btn btn2" href="/film-office/permits">Permits &amp; fees</a>
+        </div>
+        <p class="small mu">Part of The Ozarks Film Foundry, a 501(c)(3) nonprofit.</p>
+      </div>
+    </div>
+    <div class="hero__media">
+      <Image
+        src={crewSunset}
+        alt="A camera crew filming in open Ozarks country at sunset"
+        widths={[480, 800, 1200, 1440]}
+        sizes="(min-width: 900px) 50vw, 100vw"
+        loading="eager"
+      />
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="start">
+    <div class="wrap stack gap-12">
+      <div class="stack gap-3">
+        <p class="eb mu">Start here</p>
+        <h2 id="start" class="h2">From first call to wrap, in four steps</h2>
+      </div>
+      <ol class="cols4 fsteps">
+        {
+          steps.map((step, i) => (
+            <li class="stack gap-3">
+              <span class="num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <h3 class="h3">{step.title}</h3>
+              <p class="body">{step.text}</p>
+              <a class="strong" href={step.href}>{step.link}</a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <div class="band"><div class="wrap"><h2 class="bt">Resources</h2></div></div>
+  <section class="resources" aria-label="Resources">
+    <div class="wrap cols3">
+      {
+        resources.map((r) => (
+          <a class="rc" href={r.href}>
+            <h3 class="h3">{r.title}</h3>
+            <p class="body">{r.text}</p>
+            <span class="go">{r.go}</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="sec bg-blue-soft" aria-labelledby="do">
+    <div class="wrap stack gap-12">
+      <div class="stack gap-3" style="max-width: 760px">
+        <p class="eb mu">What we do</p>
+        <h2 id="do" class="h2">A film office for the Ozarks, not just Springfield</h2>
+        <p class="body">We work with productions, crew and local governments across Southwest Missouri to make the region an easy place to make movies.</p>
+      </div>
+      <div class="cols3">
+        {
+          pillars.map((p) => (
+            <div class="stack gap-3">
+              <h3 class="h3">{p.title}</h3>
+              <p class="body">{p.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-bottom: 0" aria-labelledby="tc">
+    <div class="wrap g12 items-start">
+      <div class="s7 bg-gold-soft stack gap-4 credit">
+        <p class="eb mu">Incentives</p>
+        <h2 id="tc" class="h2">Missouri Motion Media Production Tax Credit</h2>
+        <p class="body">Qualifying productions that spend in Missouri can apply for a state tax credit. We'll help you understand eligibility and connect you with the Missouri Film Office.</p>
+        <div class="row">
+          <a class="btn" href="/film-office/permits">Tax credit details</a>
+          <a class="btn btn2" href="/contact">Ask the Film Office</a>
+        </div>
+      </div>
+      <div class="s4 at9 stack gap-4" style="padding-top: 8px">
+        <h2 class="h3">Talk to the Film Office</h2>
+        <p class="body">{office.street}<br />{office.cityStateZip}</p>
+        <p class="body">
+          <a href={telHref(office.phone)}>{office.phone}</a><br />
+          <a href={mailHref(office.email)}>{office.email}</a>
+        </p>
+        <p class="small mu">Office hours: [Mon–Fri, 9 am–5 pm]</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--sm" aria-labelledby="mo">
+    <div class="wrap stack gap-6">
+      <h2 id="mo" class="h3">Film news across Missouri</h2>
+      <ul class="cols3 sources">
+        {
+          newsSources.map((s) => (
+            <li class="stack gap-1">
+              <a class="strong" href="/news">{s.title}</a>
+              <span class="small mu">{s.text}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hero: navy copy on the left half, illustration on the right half. Stacks on phones. */
+  .hero {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero__copy {
+    padding-block: 56px 40px;
+  }
+  .hero__media :global(img) {
+    display: block;
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+  }
+  @media (min-width: 900px) {
+    .hero__copy {
+      max-width: min(560px, calc(50% - 24px));
+      min-height: 600px;
+      padding-block: 88px;
+    }
+    .hero__media {
+      position: absolute;
+      inset: 0 0 0 50%;
+    }
+    .hero__media :global(img) {
+      height: 100%;
+    }
+  }
+
+  .fsteps,
+  .sources {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .fsteps > li {
+    padding-top: 24px;
+    border-top: 3px solid var(--toff-blue);
+  }
+  .num {
+    font-family: var(--font-display);
+    font-size: 56px;
+    line-height: 1;
+    font-weight: 900;
+    color: var(--toff-blue);
+  }
+
+  .resources {
+    padding-block: 56px var(--section);
+  }
+  a.rc {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 28px;
+    border: 1px solid var(--line);
+    color: var(--text);
+    text-decoration: none;
+    transition: background-color 0.12s;
+  }
+  a.rc:hover {
+    background: var(--blue-soft);
+    color: var(--text);
+  }
+  .rc .go {
+    margin-top: auto;
+    font-weight: 700;
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .credit {
+    padding: clamp(24px, 4vw, 40px);
+  }
+  .sources > li {
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+</style>

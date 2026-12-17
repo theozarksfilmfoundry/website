@@ -1,0 +1,123 @@
+---
+// The site footer. Addresses, phone numbers and link columns come from src/data/site.ts.
+// The newsletter box is the "Newsletter Form" from the Wix dashboard.
+import { Image } from "astro:assets";
+import logo from "../assets/brand/toff-logo-horizontal.png";
+import WixForm from "./WixForm.astro";
+import { footerNav, mailHref, site, telHref } from "../data/site";
+
+const year = new Date().getFullYear();
+const offices = [site.foundry, site.filmOffice];
+---
+
+<footer class="ftr onb">
+  <div class="wrap stack gap-12">
+    <div class="g12">
+      <div class="s4 stack gap-6">
+        <div class="ftr__logo"><Image src={logo} alt={site.name} height={88} /></div>
+        <p class="body" style="max-width: 340px">{site.tagline}</p>
+        <div class="stack gap-2">
+          <p class="label" id="ftr-news">Get the monthly newsletter</p>
+          <WixForm form="newsletter" layout="inline" submitLabel="Subscribe" />
+        </div>
+      </div>
+      <div class="s8 ftr__cols">
+        {
+          footerNav.map((col) => (
+            <nav aria-label={col.title} class="stack gap-4">
+              <p class="eb eb--gold">{col.title}</p>
+              <ul>
+                {col.links.map((l) => (
+                  <li>
+                    <a href={l.href}>{l.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))
+        }
+      </div>
+    </div>
+    <div class="g12 ftr__base small">
+      {
+        offices.map((o) => (
+          <p class="s4">
+            <strong>{o.name}</strong>
+            <br />
+            {o.street}, {o.cityStateZip}
+            <br />
+            <a href={telHref(o.phone)}>{o.phone}</a> · <a href={mailHref(o.email)}>{o.email}</a>
+          </p>
+        ))
+      }
+      <div class="s4 ftr__end">
+        <div class="row gap-4">
+          <a href={site.social.facebook} aria-label="Facebook"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+          <a href={site.social.instagram} aria-label="Instagram"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><path d="M17.5 6.5h.01"></path></svg></a>
+          <a href={site.social.youtube} aria-label="YouTube"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"></rect><path d="M10 9l5 3-5 3z"></path></svg></a>
+        </div>
+        <p>© {year} {site.legalLine} · <a href="/contact">Accessibility</a> · <a href="/contact">Privacy</a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ftr {
+    padding-block: 64px 32px;
+  }
+  .ftr :global(a) {
+    color: #fff;
+    text-decoration-color: var(--toff-gold);
+    text-underline-offset: 4px;
+  }
+  .ftr :global(a:hover) {
+    color: var(--toff-gold);
+  }
+  .ftr__logo {
+    background: #fff;
+    padding: 16px 20px;
+    align-self: flex-start;
+  }
+  .ftr__logo :global(img) {
+    height: 44px;
+    width: auto;
+    display: block;
+  }
+  .ftr__cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+  @media (min-width: 640px) {
+    .ftr__cols {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .ftr ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 16px;
+    line-height: 1.3;
+  }
+  .ftr__base {
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    row-gap: 24px;
+  }
+  .ftr__end {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  @media (min-width: 900px) {
+    .ftr__end {
+      align-items: flex-end;
+      text-align: right;
+    }
+  }
+</style>

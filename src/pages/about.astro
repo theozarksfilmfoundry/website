@@ -1,0 +1,400 @@
+---
+import Base from "../layouts/Base.astro";
+import { Image } from "astro:assets";
+import mark from "../assets/brand/toff-mark.png";
+
+const motto = [
+  { verb: "Serve", text: "We're here to serve the film community in Southwest Missouri, at every level." },
+  { verb: "Connect", text: "We connect the film industry with the broader community." },
+  { verb: "Build", text: "We build film infrastructure by bringing industry-standard resources to the area." },
+  { verb: "Educate", text: "We educate filmmakers with the skills they need to succeed." },
+];
+
+const parts = [
+  { href: "/programs", eyebrow: "Programs", title: "Learn & Connect", text: "Workshops, mixers, the Filmmakers Showcase and the Creator Series." },
+  { href: "/venue", eyebrow: "Our creative hub", title: "The Film Foundry", text: "A black box theatre, classrooms and a podcast room at 1300 W Poplar St." },
+  { href: "/film-office", eyebrow: "Our industry-facing office", title: "Southwest Missouri Film Office", text: "Permits, locations and crew for productions shooting in the region." },
+];
+
+const history = [
+  { year: "2022", title: "The Foundry is founded", text: "Established in May as a nonprofit for filmmakers across the Ozarks." },
+  { year: "[Year]", title: "The Film Foundry opens", text: "Studio 1, classrooms and a podcast room open on W Poplar St." },
+  { year: "[Year]", title: "The Film Office opens", text: "The Southwest Missouri Film Office opens on Park Central East." },
+  { year: "2026", title: "One home online", text: "The Foundry, the venue and the Film Office come together on one site." },
+];
+
+// Names in square brackets are placeholders until the organisation supplies them.
+const board = [
+  { name: "[Name]", role: "Board Chair" },
+  { name: "[Name]", role: "Vice Chair" },
+  { name: "[Name]", role: "Treasurer" },
+  { name: "[Name]", role: "Secretary" },
+  { name: "[Name]", role: "Director" },
+  { name: "[Name]", role: "Director" },
+];
+const staff = [
+  { name: "[Name]", role: "Executive Director" },
+  { name: "[Name]", role: "Film Office Director" },
+  { name: "[Name]", role: "Venue Manager" },
+];
+
+const partners = [
+  { name: "SATO48" },
+  { name: "Plotline" },
+  { name: "Moxie Cinema" },
+  { name: "[Partner logo]", placeholder: true },
+  { name: "[Partner logo]", placeholder: true },
+];
+---
+
+<Base
+  title="About Us"
+  description="The Ozarks Film Foundry is a 501(c)(3) nonprofit growing a thriving film industry in Southwest Missouri."
+  active="about"
+>
+  <section class="onb sec">
+    <div class="wrap g12 items-center">
+      <div class="s7 stack gap-6">
+        <p class="eb eb--gold">About The Ozarks Film Foundry</p>
+        <h1 class="display">Building Film in the Ozarks</h1>
+        <p class="lead">
+          The Ozarks Film Foundry is a 501(c)(3) nonprofit growing a thriving film industry in Southwest Missouri. Since 2022 we've
+          connected filmmakers with training, resources and each other, and brought the public along through screenings and events.
+        </p>
+      </div>
+      <div class="s4 at9 markbox">
+        <Image src={mark} alt="The TOFF monogram: a film reel over the outline of Missouri" widths={[240, 480]} sizes="240px" style="width: 240px; max-width: 100%; height: auto" />
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-label="Vision and mission">
+    <div class="wrap cols2" style="gap: 48px">
+      <div class="stack gap-4">
+        <p class="eb mu">Vision</p>
+        <p class="h2" style="font-weight: 700; line-height: 1.2">
+          Building a strong film economy and film culture in the Ozarks will greatly improve the quality of life for every Ozarkian.
+        </p>
+      </div>
+      <div class="stack gap-4">
+        <p class="eb mu">Mission</p>
+        <p class="lead">
+          We connect filmmakers with the resources they need to succeed in their careers and projects: professional training, chances
+          to network with other filmmakers, and industry-standard resources. We also run programs that connect the public with the
+          cinematic arts, and bring together everyone who wants to see a strong film economy grow here.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="motto" aria-labelledby="motto">
+    <div class="wrap stack" style="--gap: 40px">
+      <h2 id="motto" class="bt">Our Motto</h2>
+      <div class="cols4">
+        {
+          motto.map((m) => (
+            <div class="stack gap-3">
+              <p class="verb">{m.verb}</p>
+              <p class="body">{m.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="parts">
+    <div class="wrap">
+      <div class="stack gap-3" style="max-width: 760px">
+        <p class="eb mu">How it fits together</p>
+        <h2 id="parts" class="h2">One foundation, three parts</h2>
+      </div>
+      <div class="org">
+        <div class="org__root">The Ozarks Film Foundry · 501(c)(3)</div>
+        <div class="org__stem" aria-hidden="true"></div>
+        <div class="org__bar" aria-hidden="true"></div>
+        <div class="cols3 org__parts">
+          {
+            parts.map((p) => (
+              <a class="org__card" href={p.href}>
+                <div class="org__stem" aria-hidden="true" />
+                <div class="org__body">
+                  <p class="eb mu">{p.eyebrow}</p>
+                  <h3 class="h3">{p.title}</h3>
+                  <p class="body">{p.text}</p>
+                </div>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-blue-soft" aria-labelledby="hist">
+    <div class="wrap stack gap-12">
+      <h2 id="hist" class="h2">A brief history</h2>
+      <ol class="cols4 timeline">
+        {
+          history.map((h) => (
+            <li class="stack gap-2">
+              <span class="h2 timeline__year">{h.year}</span>
+              <h3 class="h3 h3--sm">{h.title}</h3>
+              <p class="body">{h.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="team">
+    <div class="wrap stack gap-12">
+      <div class="between">
+        <div class="stack gap-3" style="max-width: 760px">
+          <p class="eb mu">Meet the team</p>
+          <h2 id="team" class="h2">Volunteers, contractors and a board who love film here</h2>
+          <p class="body">Professionals from film, business and the arts, working toward the same mission.</p>
+        </div>
+        <a class="btn btn2" href="/get-involved">Interested in joining?</a>
+      </div>
+      <h3 class="h3">Board of Directors</h3>
+      <ul class="people people--6">
+        {
+          board.map((p) => (
+            <li class="pp">
+              <div class="av">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <circle cx="12" cy="7.5" r="1.6" />
+                  <circle cx="12" cy="16.5" r="1.6" />
+                  <circle cx="7.5" cy="12" r="1.6" />
+                  <circle cx="16.5" cy="12" r="1.6" />
+                </svg>
+              </div>
+              <strong>{p.name}</strong>
+              <span class="small mu">{p.role}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="g12 staffrow">
+        <div class="s6 stack gap-6">
+          <h3 class="h3">Staff</h3>
+          <ul class="people people--3">
+            {
+              staff.map((p) => (
+                <li class="pp">
+                  <div class="av">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9" />
+                      <circle cx="12" cy="7.5" r="1.6" />
+                      <circle cx="12" cy="16.5" r="1.6" />
+                      <circle cx="7.5" cy="12" r="1.6" />
+                      <circle cx="16.5" cy="12" r="1.6" />
+                    </svg>
+                  </div>
+                  <strong>{p.name}</strong>
+                  <span class="small mu">{p.role}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="s5 at8 bg-gold-soft stack gap-3" style="padding: 32px">
+          <h3 class="h3">Creative Council</h3>
+          <p class="body">
+            Industry professionals, community leaders and creatives from nonprofits, the arts, business and government who advise and
+            advocate for the Foundry.
+          </p>
+          <a class="strong" href="/get-involved">About the Creative Council</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--flush-top" aria-labelledby="partners">
+    <div class="wrap stack gap-8">
+      <h2 id="partners" class="h3">Community partners</h2>
+      <ul class="partners">
+        {partners.map((p) => <li class:list={["pn", { "pn--empty": p.placeholder }]}>{p.name}</li>)}
+      </ul>
+      <p class="body">Want to partner with us? <a href="/support">See sponsorships</a> or <a href="/contact">get in touch</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .markbox {
+    background: var(--paper);
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+  }
+  .motto {
+    background: var(--toff-gold);
+    color: var(--ink);
+    padding-block: 72px;
+  }
+  .verb {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 4.4vw, 56px);
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* The "one foundation, three parts" chart. Connector lines only show when the three parts sit side by side. */
+  .org {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .org__root {
+    background: var(--toff-blue);
+    color: var(--paper);
+    padding: 20px 40px;
+    font-family: var(--font-display);
+    font-size: clamp(18px, 2.4vw, 22px);
+    font-weight: 800;
+    text-align: center;
+  }
+  .org__stem,
+  .org__bar {
+    display: none;
+    background: var(--ink);
+  }
+  .org__stem {
+    width: 2px;
+    height: 32px;
+    align-self: center;
+  }
+  .org__bar {
+    /* From the centre of the first column to the centre of the third. */
+    width: calc((100% - 48px) * 2 / 3 + 48px);
+    height: 2px;
+  }
+  .org__parts {
+    width: 100%;
+    margin-top: 24px;
+  }
+  .org__card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .org__card:hover {
+    color: var(--text);
+    background: var(--blue-soft);
+  }
+  .org__body {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  @media (min-width: 1024px) {
+    .org__stem,
+    .org__bar {
+      display: block;
+    }
+    .org__parts {
+      margin-top: 0;
+    }
+    .org__card {
+      border-top: 0;
+    }
+    .org__body {
+      padding-top: 0;
+    }
+  }
+
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 3px solid var(--toff-blue);
+  }
+  .timeline > li {
+    padding-top: 24px;
+  }
+  .timeline__year {
+    color: var(--toff-blue);
+  }
+
+  .people,
+  .partners {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (min-width: 640px) {
+    .people {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .people--6 {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+  .pp {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-start;
+  }
+  .av {
+    width: min(120px, 100%);
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    background: var(--blue-soft);
+    color: var(--toff-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .staffrow {
+    padding-top: 48px;
+    border-top: 1px solid var(--line);
+  }
+
+  .partners {
+    gap: 16px;
+  }
+  @media (min-width: 640px) {
+    .partners {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .partners {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+  .pn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 88px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-align: center;
+  }
+  .pn--empty {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+</style>

@@ -1,0 +1,173 @@
+---
+// Book the Venue: the booking request form (a Wix form) with how booking works beside it.
+// The form's fields are edited in the Wix dashboard; the lists below are this page's own copy.
+import Base from "../../layouts/Base.astro";
+import WixForm from "../../components/WixForm.astro";
+import { site, telHref, mailHref } from "../../data/site";
+
+/** "How booking works": `lead` is shown in bold, `rest` after it. */
+const bookingSteps: { lead: string; rest: string }[] = [
+  { lead: "Send your request.", rest: "It doesn't lock the date yet." },
+  { lead: "We confirm and quote", rest: "within [2 business days]." },
+  { lead: "Sign the rental contract and pay", rest: "to hold the date." },
+];
+
+/** "If plans change": what a cancellation costs. */
+const cancellation: { when: string; fee: string }[] = [
+  { when: "7+ days before", fee: "No rental fee" },
+  { when: "Within 7 days", fee: "Half the rental" },
+  { when: "Day of the event", fee: "Full rental" },
+];
+
+/** Point `href` at each PDF once it exists. */
+const documents: { label: string; href: string }[] = [
+  { label: "Rental Contract, sample (PDF)", href: "/venue#documents" },
+  { label: "Terms of Use (PDF)", href: "/venue#documents" },
+  { label: "Rental Kit (PDF)", href: "/venue#documents" },
+];
+---
+
+<Base
+  title="Book the Venue"
+  description="Tell us what you're planning and which spaces you need. We'll check the calendar and get back to you with availability and a quote."
+  active="venue"
+>
+  <section class="bg-gold-soft bookhead">
+    <div class="wrap stack gap-5">
+      <nav aria-label="Breadcrumb" class="small crumbs">
+        <a href="/venue">The Venue</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Book the venue</span>
+      </nav>
+      <h1 class="h1">Book the Venue</h1>
+      <p class="lead" style="max-width: 720px">
+        Tell us what you're planning and which spaces you need. We'll check the calendar and get back to you with
+        availability and a quote.
+      </p>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top: 64px">
+    <div class="wrap g12 items-start">
+      <div class="s7">
+        <h2 class="sr-only">Venue booking request</h2>
+        <WixForm form="bookVenue" submitLabel="Send booking request" />
+      </div>
+
+      <aside class="s4 at9 stack gap-8">
+        <div class="bg-blue-soft stack gap-5" style="padding: 28px">
+          <h2 class="h3">How booking works</h2>
+          <ol class="nsteps">
+            {
+              bookingSteps.map((step) => (
+                <li>
+                  <p class="body">
+                    <strong>{step.lead}</strong> {step.rest}
+                  </p>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+
+        <div class="stack gap-3">
+          <h2 class="h3">If plans change</h2>
+          <dl class="terms">
+            {
+              cancellation.map((row) => (
+                <div>
+                  <dt class="body">{row.when}</dt>
+                  <dd class="body strong">{row.fee}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+
+        <div class="stack gap-3">
+          <h2 class="h3">Documents</h2>
+          {
+            documents.map((doc) => (
+              <a class="doc strong" href={doc.href}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 4v12M7 11l5 5 5-5M5 20h14" />
+                </svg>
+                {doc.label}
+              </a>
+            ))
+          }
+        </div>
+
+        <div class="stack gap-2 border-top" style="padding-top: 24px">
+          <h2 class="h3">Rather talk it through?</h2>
+          <p class="body">
+            Call <a href={telHref(site.foundry.phone)}>{site.foundry.phone}</a> or email
+            <a href={mailHref(site.foundry.email)}>{site.foundry.email}</a>.
+          </p>
+          <p class="small mu">The Film Foundry · {site.foundry.street}, {site.foundry.cityStateZip}</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .bookhead {
+    padding-block: 40px 48px;
+  }
+
+  /* Numbered steps with round navy markers. */
+  .nsteps {
+    counter-reset: nstep;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .nsteps li {
+    counter-increment: nstep;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .nsteps li::before {
+    content: counter(nstep);
+    width: 36px;
+    height: 36px;
+    border-radius: 9999px;
+    background: var(--accent);
+    color: var(--on-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .terms {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .terms div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .doc {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .doc svg {
+    flex-shrink: 0;
+  }
+</style>

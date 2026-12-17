@@ -1,0 +1,548 @@
+---
+// The Venue: the spaces you can rent at The Film Foundry, with prices and house rules.
+// Everything a later editor is likely to change (spaces, prices, add-ons, rules, documents,
+// photos) is in the lists below; the HTML underneath just draws them.
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import { site, telHref } from "../../data/site";
+import cube from "../../assets/brand/film-foundry-cube.png";
+import stage from "../../assets/photos/studio-1-stage.jpg";
+import audience from "../../assets/photos/studio-1-audience.jpg";
+import seating from "../../assets/photos/studio-1-seating.jpg";
+import classroom from "../../assets/photos/workshop-classroom.jpg";
+import podcast from "../../assets/photos/podcast-room.jpg";
+import warehouse from "../../assets/photos/warehouse-floor.jpg";
+import cameraShoot from "../../assets/photos/camera-drum-shoot.jpg";
+
+interface Photo {
+  image: ImageMetadata;
+  alt: string;
+}
+
+/** The four numbers under the hero. */
+const glance: { stat: string; label: string }[] = [
+  { stat: "70", label: "seats in Studio 1" },
+  { stat: "$50", label: "an hour for Studio 1" },
+  { stat: "6", label: "spaces to rent, from stage to warehouse, plus tech crew" },
+  { stat: "501(c)(3)", label: "nonprofit: every rental supports local film" },
+];
+
+/** The main room, shown large at the top of "Spaces". */
+const featured = {
+  eyebrow: "Black box theatre",
+  name: "Studio 1",
+  description:
+    "A flexible, intimate room that brings performers and audiences close together. Set it up for a show, a screening, a class or a rehearsal.",
+  price: "$50 / hour",
+  capacity: "Up to 70 seats",
+  priceNote: "Ticketed shows: $[flat fee] or [%] of ticket sales, whichever is larger.",
+  included: "stage lights, projector and TV, control board, speakers, microphones and sound board.",
+  goodFor: [
+    "Live music & concerts",
+    "Comedy & improv",
+    "Theatre",
+    "Screenings & premieres",
+    "Workshops & panels",
+    "Rehearsals & table reads",
+  ],
+  image: audience,
+  alt: "An improv troupe takes a bow in front of a full house in Studio 1",
+  cta: "Book Studio 1",
+};
+
+/** The other spaces, shown as cards. `details` is the capacity and price line. */
+const spaces: { name: string; description: string; details: string; image: ImageMetadata; alt: string }[] = [
+  {
+    name: "Classrooms",
+    description: "A large and a small classroom with a big screen, for workshops, classes, meetings and table reads.",
+    details: "Large: 30–40 guests · Small: 15–18 guests · [Rate] / hour",
+    image: classroom,
+    alt: "An instructor leads a workshop in a Film Foundry classroom, slides on a big screen",
+  },
+  {
+    name: "Podcast Room",
+    description:
+      "A treated room with mics, headphones and seating for a host and guests. Record your podcast, voiceover or interview.",
+    details: "[Rate] / hour · up to [4] guests",
+    image: podcast,
+    alt: "Three hosts in headphones recording on the couch in the podcast room",
+  },
+  {
+    name: "2nd Floor Warehouse",
+    description:
+      "A huge open floor with room for full sets, green screen, lighting and crew. Shoot, build or store between shoot days.",
+    details: "[Rate] · storage by written agreement",
+    image: warehouse,
+    alt: "A film crew working on the open 2nd floor warehouse, with lights and a green screen",
+  },
+];
+
+/** Extras you can add to a booking. `icon` is the inside of a 24×24 line icon. */
+const addOns: { name: string; description: string; icon: string }[] = [
+  {
+    name: "Kitchen Access",
+    description: "Catering, a green room or a spot to prep food for your guests. [Rate]",
+    icon: '<path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3"></path><path d="M18 21V3c-2.5 0-4 3-4 7s1.5 4 4 4"></path>',
+  },
+  {
+    name: "Tech Crew",
+    description: "Book our audio and computer technicians to run the board, projection and playback. [Rate]",
+    icon: '<path d="M3 14v-2a9 9 0 0 1 18 0v2"></path><rect x="2" y="14" width="5" height="7"></rect><rect x="17" y="14" width="5" height="7"></rect>',
+  },
+];
+
+const comingSoon: { name: string; description: string }[] = [
+  {
+    name: "Gear Rental",
+    description:
+      "Rent the cameras, rigs, lights and sound kits we shoot with in-house, for your production or class project.",
+  },
+  { name: "Media Production Lab", description: "Edit bays and workstations for cutting, color and sound." },
+];
+
+const houseRules: { title: string; text: string }[] = [
+  { title: "Cancellation", text: "7+ days out: no rental fee. Within 7 days: half. Day of: the full rental." },
+  {
+    title: "Insurance",
+    text: "We strongly recommend $1M in liability coverage naming The Ozarks Film Foundry as additional insured.",
+  },
+  {
+    title: "Concessions",
+    text: "We staff the concession stand at your event, and concession sales support the Foundry.",
+  },
+  {
+    title: "Leave it as you found it",
+    text: "Reset lights, sound, chairs and tables, clean up, and take trash to the bins in the main lot.",
+  },
+  {
+    title: "No flames or smoke",
+    text: "No smoking, vaping, candles, open flame or pyrotechnics inside the venue.",
+  },
+  {
+    title: "Clear your effects",
+    text: "Fake blood, strobes, lasers and other effects need our OK before you use them.",
+  },
+  {
+    title: "Storage in writing",
+    text: "Leaving gear between dates? Add a storage addendum first. Anything else left behind may be cleared out.",
+  },
+  {
+    title: "Name the room",
+    text: 'In your promotion, call it "Studio 1 at the Film Foundry" or "The Film Foundry".',
+  },
+];
+
+/** Documents to read before booking. Point `href` at the PDF once it exists. */
+const documents: { name: string; meta: string; href: string }[] = [
+  { name: "Rental Contract", meta: "PDF · sample", href: "/venue/book" },
+  { name: "Terms of Use", meta: "PDF · [size]", href: "/venue/book" },
+  { name: "Rental Kit", meta: "PDF · [size]", href: "/venue/book" },
+];
+
+/** The photo grid. The first photo is shown large. */
+const gallery: Photo[] = [
+  { image: seating, alt: "Studio 1 set with rows of chairs under purple house lights" },
+  { image: warehouse, alt: "A crew mid-shoot on the 2nd floor warehouse" },
+  { image: podcast, alt: "A recording session in the podcast room" },
+  { image: classroom, alt: "A workshop in the large classroom" },
+  { image: audience, alt: "An audience watching an improv show in Studio 1" },
+];
+---
+
+<Base
+  title="The Venue"
+  description="The Film Foundry at 1300 W Poplar St, Springfield, MO: a place for creatives and film industry professionals to perform, network and develop new skills. Rent Studio 1, classrooms, the podcast room or the warehouse."
+  active="venue"
+>
+  <section class="onb vhero">
+    <div class="vhero__text stack gap-5">
+      <div class="vhero__logo">
+        <Image src={cube} alt="The Film Foundry logo" width={96} height={96} />
+      </div>
+      <p class="eb eb--gold">{site.foundry.street} · Springfield, MO</p>
+      <h1 class="display">The Film Foundry</h1>
+      <p class="lead">
+        A place for creatives and film industry professionals to perform, network and develop new skills. Part of The
+        Ozarks Film Foundry, a 501(c)(3) nonprofit.
+      </p>
+      <div class="row">
+        <a class="btn" href="/venue/book">Book the venue</a>
+        <a class="btn btn2" href="/venue/book">Get the Rental Kit</a>
+      </div>
+    </div>
+    <div class="vhero__img">
+      <Image
+        src={stage}
+        alt="The Studio 1 stage: a raised wood floor under red and blue light, backed by blue velvet curtains"
+        widths={[480, 800, 1200, 1600]}
+        sizes="(min-width: 900px) 50vw, 100vw"
+        loading="eager"
+      />
+    </div>
+  </section>
+
+  <section class="sec--sm border-bottom" aria-label="At a glance">
+    <div class="wrap cols4">
+      {
+        glance.map((item) => (
+          <div class="stack gap-2">
+            <span class="stat">{item.stat}</span>
+            <span class="body">{item.label}</span>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <div class="band band--spaced">
+    <div class="wrap"><h2 class="bt">Spaces</h2></div>
+  </div>
+
+  <section class="sec nb" style="padding-top: 56px" aria-labelledby="s1">
+    <div class="wrap stack gap-16">
+      <div class="g12 items-center">
+        <Image
+          class="s6 cover"
+          style="--h: clamp(260px, 60vw, 440px)"
+          src={featured.image}
+          alt={featured.alt}
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 900px) 590px, 100vw"
+        />
+        <div class="s5 at8 stack gap-5">
+          <p class="eb mu">{featured.eyebrow}</p>
+          <h2 id="s1" class="h1">{featured.name}</h2>
+          <p class="body">{featured.description}</p>
+          <div class="stack gap-3">
+            <p class="row gap-6">
+              <span class="h3">{featured.price}</span>
+              <span class="h3 mu" style="font-weight: 500">{featured.capacity}</span>
+            </p>
+            <p class="small mu">{featured.priceNote}</p>
+          </div>
+          <p class="body"><strong>Included:</strong> {featured.included}</p>
+          <ul class="ck">
+            {
+              featured.goodFor.map((use) => (
+                <li>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12l5 5 9-10" />
+                  </svg>
+                  {use}
+                </li>
+              ))
+            }
+          </ul>
+          <div><a class="btn" href="/venue/book">{featured.cta}</a></div>
+        </div>
+      </div>
+
+      <div class="stack gap-6">
+        <section class="cols3" aria-label="More spaces">
+          {
+            spaces.map((space) => (
+              <article class="card">
+                <Image
+                  class="cover"
+                  style="--h: 200px"
+                  src={space.image}
+                  alt={space.alt}
+                  widths={[400, 600, 800]}
+                  sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw"
+                />
+                <div class="card__body">
+                  <h3 class="h3">{space.name}</h3>
+                  <p class="body">{space.description}</p>
+                  <p class="small strong">{space.details}</p>
+                </div>
+              </article>
+            ))
+          }
+        </section>
+        <section class="cols2" aria-label="Add-ons">
+          {
+            addOns.map((addOn) => (
+              <article class="addon bg-blue-soft">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={addOn.icon} />
+                <div class="stack gap-2">
+                  <p class="eb eb--sm mu">Add-on</p>
+                  <h3 class="h3 h3--sm">{addOn.name}</h3>
+                  <p class="body">{addOn.description}</p>
+                </div>
+              </article>
+            ))
+          }
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec nb" aria-labelledby="soon">
+    <div class="wrap g12">
+      <figure class="s7 stack gap-3">
+        <Image
+          class="cover"
+          style="--h: clamp(260px, 60vw, 460px)"
+          src={cameraShoot}
+          alt="A camera operator with a shoulder-rigged cinema camera films a drummer in Studio 1"
+          widths={[480, 800, 1200, 1400]}
+          sizes="(min-width: 900px) 690px, 100vw"
+        />
+        <figcaption class="small mu">Our in-house camera package, filming a session in Studio 1.</figcaption>
+      </figure>
+      <div class="s5 at8 stack gap-5">
+        <div class="stack gap-3">
+          <p class="eb mu">Coming soon</p>
+          <h2 id="soon" class="h2">More ways to make things here</h2>
+        </div>
+        {
+          comingSoon.map((item) => (
+            <div class="panel bg-gold-soft">
+              <span class="tag tag--white" style="align-self: flex-start">Coming soon</span>
+              <h3 class="h3">{item.name}</h3>
+              <p class="body">{item.description}</p>
+              <a class="strong" href="/contact">Tell me when it opens</a>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec nb" aria-labelledby="rules">
+    <div class="wrap stack gap-8">
+      <div class="between">
+        <div class="stack gap-3">
+          <p class="eb mu">From the rental contract</p>
+          <h2 id="rules" class="h2">House rules at a glance</h2>
+        </div>
+        <p class="body mu" style="max-width: 420px">
+          The short version. The full terms are in the rental contract you'll sign.
+        </p>
+      </div>
+      <ul class="rules cols4">
+        {
+          houseRules.map((rule) => (
+            <li class="stack gap-2">
+              <h3 class="h3 h3--sm">{rule.title}</h3>
+              <p class="body">{rule.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec nb" id="documents" aria-labelledby="docs">
+    <div class="wrap g12">
+      <div class="s4 stack gap-3">
+        <h2 id="docs" class="h2">Before you book</h2>
+        <p class="body">
+          Read the rental contract and Terms of Use, and grab the Rental Kit: floor plans, tech specs and load-in details.
+        </p>
+      </div>
+      <div class="s8 docs">
+        {
+          documents.map((doc) => (
+            <a class="dl" href={doc.href}>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 4v12M7 11l5 5 5-5M5 20h14" />
+              </svg>
+              <span class="stack gap-1">
+                <strong>{doc.name}</strong>
+                <span class="small mu">{doc.meta}</span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="photos">
+    <div class="wrap stack gap-8">
+      <h2 id="photos" class="h2">The Film Foundry in Photos</h2>
+      <div class="gallery">
+        {
+          gallery.map((photo, i) => (
+            <Image
+              src={photo.image}
+              alt={photo.alt}
+              widths={i === 0 ? [480, 800, 1200] : [300, 480, 640]}
+              sizes={i === 0 ? "(min-width: 760px) 600px, 100vw" : "(min-width: 760px) 300px, 50vw"}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="onb sec--sm" aria-labelledby="bk">
+    <div class="wrap between" style="align-items: center">
+      <div class="stack gap-3">
+        <h2 id="bk" class="h2">Ready to book?</h2>
+        <p class="body">
+          Tell us the date, the space and what you're planning. We'll confirm within [2 business days].
+        </p>
+      </div>
+      <div class="row">
+        <a class="btn" href="/venue/book">Book the venue</a>
+        <a class="btn btn2" href={telHref(site.foundry.phone)}>Call {site.foundry.phone}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hero: text on navy, the stage photo filling the right half on wide screens. */
+  .vhero {
+    display: grid;
+  }
+  .vhero__text {
+    padding: 56px var(--gutter) 48px;
+  }
+  .vhero__logo {
+    width: 112px;
+    height: 112px;
+    background: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .vhero__logo :global(img) {
+    display: block;
+    width: 96px;
+    height: 96px;
+  }
+  .vhero__img :global(img) {
+    display: block;
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    object-position: 30% 50%;
+  }
+  @media (min-width: 900px) {
+    .vhero {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      min-height: 640px;
+    }
+    .vhero__text {
+      padding: 64px 40px 64px max(var(--gutter), calc((100vw - var(--container)) / 2));
+    }
+    .vhero__img {
+      position: relative;
+    }
+    .vhero__img :global(img) {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+    }
+  }
+
+  .stat {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 4vw, 48px);
+    line-height: 1;
+    font-weight: 900;
+  }
+  .band--spaced {
+    margin-top: 80px;
+  }
+  /* A section that leaves the bottom spacing to the next section's top. */
+  .nb {
+    padding-bottom: 0;
+  }
+
+  /* Two-column tick list of what Studio 1 is good for. */
+  .ck {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px 24px;
+  }
+  .ck li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 17px;
+    line-height: 1.45;
+  }
+  .ck svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--success);
+  }
+
+  .addon {
+    padding: 24px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .addon svg {
+    flex-shrink: 0;
+    color: var(--accent);
+  }
+
+  .rules {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    row-gap: 32px;
+  }
+  .rules li {
+    padding-top: 20px;
+    border-top: 3px solid var(--accent);
+  }
+
+  .docs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    align-content: start;
+  }
+  .dl {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    border: 1px solid var(--line-strong);
+    color: var(--text);
+    text-decoration: none;
+    transition: background-color 0.12s;
+  }
+  .dl:hover {
+    background: var(--blue-soft);
+    color: var(--text);
+  }
+  .dl svg {
+    flex-shrink: 0;
+    color: var(--accent);
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 150px;
+    gap: 12px;
+  }
+  .gallery :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .gallery :global(img:first-child) {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  @media (min-width: 760px) {
+    .gallery {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-rows: 220px;
+    }
+  }
+</style>

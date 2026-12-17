@@ -1,0 +1,265 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "About.dc.html": {
+      "h": 4300,
+      "is_interactive": true,
+      "title": "About \u00b7 /about",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "Article.dc.html": {
+      "h": 3480,
+      "is_interactive": true,
+      "title": "Article \u00b7 /news/[slug]",
+      "w": 1440,
+      "x": 6080,
+      "y": 19450
+    },
+    "Book.dc.html": {
+      "h": 2690,
+      "is_interactive": true,
+      "title": "Book the venue \u00b7 /venue/book",
+      "w": 1440,
+      "x": 1520,
+      "y": 9680
+    },
+    "Contact.dc.html": {
+      "h": 2220,
+      "is_interactive": true,
+      "title": "Contact \u00b7 /contact",
+      "w": 1440,
+      "x": 4560,
+      "y": 0
+    },
+    "Event.dc.html": {
+      "h": 2940,
+      "is_interactive": true,
+      "title": "Event detail (dark hero) \u00b7 /events/[slug]",
+      "w": 1440,
+      "x": 3040,
+      "y": 5880
+    },
+    "Events.dc.html": {
+      "h": 3380,
+      "is_interactive": true,
+      "title": "Events calendar \u00b7 /events",
+      "w": 1440,
+      "x": 1520,
+      "y": 5880
+    },
+    "FilmOffice.dc.html": {
+      "h": 3730,
+      "is_interactive": true,
+      "title": "Film Office \u00b7 /film-office",
+      "w": 1440,
+      "x": 0,
+      "y": 15210
+    },
+    "Footer.dc.html": {
+      "h": 520,
+      "is_interactive": true,
+      "title": "Shared footer",
+      "w": 1440,
+      "x": 1520,
+      "y": 23800
+    },
+    "GetInvolved.dc.html": {
+      "h": 3730,
+      "is_interactive": true,
+      "title": "Get involved \u00b7 /get-involved",
+      "w": 1440,
+      "x": 0,
+      "y": 19450
+    },
+    "Header.dc.html": {
+      "h": 96,
+      "is_interactive": true,
+      "title": "Shared header",
+      "w": 1440,
+      "x": 0,
+      "y": 23800
+    },
+    "Locations.dc.html": {
+      "h": 3390,
+      "is_interactive": true,
+      "title": "Locations & crew \u00b7 /film-office/locations",
+      "w": 1440,
+      "x": 4560,
+      "y": 15210
+    },
+    "Main.dc.html": {
+      "h": 5410,
+      "is_interactive": true,
+      "title": "Home \u00b7 /",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "News.dc.html": {
+      "h": 3070,
+      "is_interactive": true,
+      "title": "Newsroom \u00b7 /news",
+      "w": 1440,
+      "x": 4560,
+      "y": 19450
+    },
+    "Permits.dc.html": {
+      "h": 3820,
+      "is_interactive": true,
+      "title": "Permits, fees & taxes \u00b7 /film-office/permits",
+      "w": 1440,
+      "x": 3040,
+      "y": 15210
+    },
+    "Programs.dc.html": {
+      "h": 3210,
+      "is_interactive": true,
+      "title": "Programs \u00b7 /programs",
+      "w": 1440,
+      "x": 0,
+      "y": 5880
+    },
+    "Register.dc.html": {
+      "h": 1980,
+      "is_interactive": true,
+      "title": "Register a production \u00b7 /film-office/register",
+      "w": 1440,
+      "x": 1520,
+      "y": 15210
+    },
+    "Residents.dc.html": {
+      "h": 2960,
+      "is_interactive": true,
+      "title": "Filming & your property \u00b7 /film-office/residents",
+      "w": 1440,
+      "x": 6080,
+      "y": 15210
+    },
+    "Sitemap.dc.html": {
+      "h": 1960,
+      "is_interactive": true,
+      "title": "Sitemap",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Submit.dc.html": {
+      "h": 1890,
+      "is_interactive": true,
+      "title": "Submit \u00b7 /submit",
+      "w": 1440,
+      "x": 1520,
+      "y": 19450
+    },
+    "Support.dc.html": {
+      "h": 3410,
+      "is_interactive": true,
+      "title": "Support us \u00b7 /support",
+      "w": 1440,
+      "x": 3040,
+      "y": 19450
+    },
+    "Venue.dc.html": {
+      "h": 5110,
+      "is_interactive": true,
+      "title": "The Venue \u00b7 /venue",
+      "w": 1440,
+      "x": 0,
+      "y": 9680
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-09-25T07:38:00Z",
+    "v": 1
+  },
+  "designSystems": [
+    {
+      "artifact": "https://claude.ai/code/artifact/68fb24ba-b225-4365-b169-c11f0d56818e",
+      "copiedAt": "2026-09-25T07:38:00Z",
+      "namespace": "toff",
+      "title": "TOFF",
+      "version": "1790319444-c46c"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "row1": {
+      "kind": "title1",
+      "maxW": 6000,
+      "text": "Front Door",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "row2": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "Learn & Connect",
+      "w": 240,
+      "x": 0,
+      "y": 5580
+    },
+    "row3": {
+      "kind": "title1",
+      "maxW": 2960,
+      "text": "The Venue",
+      "w": 240,
+      "x": 0,
+      "y": 9380
+    },
+    "row4": {
+      "kind": "title1",
+      "maxW": 7520,
+      "text": "Southwest Missouri Film Office",
+      "w": 240,
+      "x": 0,
+      "y": 14910
+    },
+    "row5": {
+      "kind": "title1",
+      "maxW": 7520,
+      "text": "Get Involved & News",
+      "w": 240,
+      "x": 0,
+      "y": 19150
+    },
+    "row6": {
+      "kind": "title1",
+      "maxW": 2960,
+      "text": "Shared Parts",
+      "w": 240,
+      "x": 0,
+      "y": 23500
+    }
+  },
+  "order": [
+    "Sitemap.dc.html",
+    "Main.dc.html",
+    "About.dc.html",
+    "Contact.dc.html",
+    "Programs.dc.html",
+    "Events.dc.html",
+    "Event.dc.html",
+    "Venue.dc.html",
+    "Book.dc.html",
+    "FilmOffice.dc.html",
+    "Register.dc.html",
+    "Permits.dc.html",
+    "Locations.dc.html",
+    "Residents.dc.html",
+    "GetInvolved.dc.html",
+    "Submit.dc.html",
+    "Support.dc.html",
+    "News.dc.html",
+    "Article.dc.html",
+    "Header.dc.html",
+    "Footer.dc.html"
+  ],
+  "pages": [],
+  "title": "TOFF Website"
+}

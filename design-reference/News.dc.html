@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>News · The Ozarks Film Foundry</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400..900&amp;family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..800&amp;display=swap">
+<style>
+body{margin:0;background:#ffffff}
+.pg{font-family:"Atkinson Hyperlegible Next","Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;color:#000000;background:#ffffff}
+.pg a{color:#010188;text-decoration:underline;text-underline-offset:3px;transition:color .12s}
+.pg a:hover{color:#00006b}
+.pg :focus-visible{outline:3px solid #010188;outline-offset:2px}
+.display,.h1,.h2,.h3,.bt,.eb{font-family:"League Spartan",Futura,"Century Gothic",system-ui,sans-serif;margin:0}
+.display{font-size:72px;line-height:.95;font-weight:900;letter-spacing:-.01em}
+.h2{font-size:36px;line-height:1.1;font-weight:800}
+.h3{font-size:24px;line-height:1.2;font-weight:700}
+.eb{font-size:14px;line-height:1.2;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.lead{font-size:20px;line-height:1.5;margin:0}
+.body{font-size:17px;line-height:1.6;margin:0}
+.small{font-size:14px;line-height:1.5;margin:0}
+.mu{color:#4d4d4d}
+.pg .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:48px;padding:12px 24px;border:2px solid #010188;border-radius:0;background:#010188;color:#ffffff;font-family:inherit;font-size:16px;line-height:1.25;font-weight:700;text-decoration:none;cursor:pointer;transition:background-color .12s,border-color .12s}
+.pg .btn:hover{background:#00006b;border-color:#00006b;color:#ffffff}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:4px;font-size:13px;line-height:1.4;font-weight:700}
+.fld{box-sizing:border-box;width:100%;min-height:48px;padding:11px 14px;border:1px solid #767676;border-radius:0;background:#ffffff;color:#000000;font-family:inherit;font-size:17px}
+.pg .tab{min-height:48px;padding:12px 4px;margin-right:28px;border:0;border-bottom:3px solid transparent;background:transparent;font-family:inherit;font-size:16px;font-weight:700;color:#000000;cursor:pointer}
+.pg .tab:hover{border-bottom-color:#cfb53b}
+.pg .tabon,.pg .tabon:hover{border-bottom-color:#010188;color:#010188}
+.pg a.ttl{color:#000000;text-decoration:none}
+.pg a.ttl:hover{color:#010188;text-decoration:underline}
+</style>
+</helmet>
+<div class="pg" data-root="" style="width: 1440px; height: 3070px; display: flex; flex-direction: column; overflow: hidden">
+<dc-import name="Header" active="news" hint-size="1440px,96px"></dc-import>
+
+<section style="padding: 72px 120px 0; display: flex; flex-direction: column; gap: 16px">
+<p class="eb mu">Newsroom</p>
+<h1 class="display">News</h1>
+<p class="lead" style="max-width: 720px">Newsletters, press releases and spotlights on the people making film in the Ozarks, from the Foundry and the Film Office.</p>
+</section>
+
+<section aria-label="Featured story" style="padding: 48px 120px 0">
+<article style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; background: #faf5df">
+<img src="/_blob/02b8575dc38a3e82cd79a8e30ed679e6" alt="A clapperboard on a table at a 48-hour film challenge" style="grid-column: span 7; width: 100%; height: 420px; object-fit: cover; display: block">
+<div style="grid-column: span 5; padding: 40px 40px 40px 16px; display: flex; flex-direction: column; gap: 16px; justify-content: center">
+<div style="display: flex; gap: 12px; align-items: center"><span class="tag" style="background: #7ac142; color: #000000">Spotlight</span><span class="small mu">Foundry Spotlight</span></div>
+<h2 class="h2"><a class="ttl" href="Article.dc.html">Spotlight on SATO48: Empowering Creativity in the Ozarks</a></h2>
+<p class="body">Teams across the region write, shoot and cut a short film in one weekend. We look at what the 48-hour challenge has built for local filmmakers.</p>
+<p class="small mu">[Author] · [Date] · 5 min read</p>
+</div>
+</article>
+</section>
+
+<section aria-labelledby="all" style="padding: 64px 120px 96px; display: flex; flex-direction: column; gap: 32px">
+<h2 id="all" class="h2" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">All posts</h2>
+<div role="group" aria-label="Filter by category" style="display: flex; flex-wrap: wrap; border-bottom: 1px solid #d9d9d9">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="6">
+<sc-if value="{{t.on}}" hint-placeholder-val="{{false}}"><button type="button" class="tab tabon" aria-pressed="true" onClick="{{t.pick}}">{{t.label}}</button></sc-if>
+<sc-if value="{{t.off}}" hint-placeholder-val="{{true}}"><button type="button" class="tab" aria-pressed="false" onClick="{{t.pick}}">{{t.label}}</button></sc-if>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 24px">
+<sc-for list="{{posts}}" as="p" hint-placeholder-count="6">
+<article style="display: flex; flex-direction: column; gap: 12px">
+<img src="{{p.img}}" alt="{{p.alt}}" style="width: 100%; height: 220px; object-fit: cover; display: block">
+<p class="eb mu" style="font-size: 12px">{{p.cat}} · {{p.date}}</p>
+<h3 class="h3" style="font-size: 22px"><a class="ttl" href="Article.dc.html">{{p.title}}</a></h3>
+<p class="body mu">{{p.dek}}</p>
+</article>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: center"><button type="button" class="btn" style="background: transparent; color: #010188">Load more posts</button></div>
+</section>
+
+<section aria-labelledby="nl" style="background: #e6e6f5; padding: 64px 120px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center">
+<div style="grid-column: span 6; display: flex; flex-direction: column; gap: 12px"><h2 id="nl" class="h2">Get the newsletter</h2><p class="body">One email a month: what's on, who's hiring and what's shooting in the Ozarks.</p></div>
+<form style="grid-column: 8 / span 5; display: flex; flex-direction: column; gap: 8px"><label for="nw" style="font-weight: 700">Email address</label><div style="display: flex; gap: 8px"><input id="nw" class="fld" type="email" placeholder="you@example.com"><button class="btn" type="submit">Subscribe</button></div></form>
+</section>
+
+<div style="flex-grow: 1"></div>
+<dc-import name="Footer" hint-size="1440px,520px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3070}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { c: 'all' }; }
+  renderVals() {
+    const M = '/_blob/2e274d0fe8079c78a060577f9aa4e6f5', C = '/_blob/81f65e6209c424fb840d6a57818093b6', L = '/_blob/e905fda1e6b50ae31eb5564ec5ca6c76', S = '/_blob/17ccef46c166652c4df098f6bcd894ed', D = '/_blob/f67e1988576557e59be50d92588c09fd', K = '/_blob/7f48bdf3d0b9fa89a50a628cf46c72b3', T = '/_blob/e05fab867d41a38da08f8c86ad8eee3d';
+    const all = [
+      { k: 'newsletter', cat: 'Newsletter', date: 'Mar 2026', title: 'March 2026 Newsletter', dek: 'Upcoming workshops, a social mixer, and a thank-you to our sponsors.', img: M, alt: 'Filmmakers at a mixer' },
+      { k: 'press', cat: 'Press release', date: '[Date]', title: 'Lights, Camera, Ozarks! The Southwest Missouri Film Office Is Open', dek: 'A film office for the region opens its doors on Park Central East.', img: C, alt: 'A crew shooting at sunset' },
+      { k: 'spotlight', cat: 'Foundry Spotlight', date: '[Date]', title: 'Spotlight on Moxie Cinema: Enriching the Filmmaking Community in the Ozarks', dek: 'How Springfield’s independent cinema engages, educates and inspires.', img: S, alt: 'An audience in a cinema' },
+      { k: 'update', cat: 'Filmmaker Update', date: '[Date]', title: 'Exciting Updates from the Ozarks Film Foundry', dek: 'A film office for Southwest Missouri, new grants, new gear and a facelift for the Foundry.', img: T, alt: 'The Studio 1 stage under red and blue light' },
+      { k: 'spotlight', cat: 'Foundry Spotlight', date: '[Date]', title: 'Spotlight on Plotline: Empowering Filmmakers in the Ozarks', dek: 'Programs, workshops and scholarships for new filmmakers.', img: L, alt: 'A camera lens' },
+      { k: 'office', cat: 'Film Office', date: '[Date]', title: 'Lights, Camera, Rolla!', dek: '[Excerpt from the Film Office post]', img: D, alt: 'A lit marquee on a downtown street' },
+      { k: 'spotlight', cat: 'Foundry Spotlight', date: '[Date]', title: 'Spotlight on TOFF’s August Filmmakers Showcase', dek: 'Elevating local talent on the big screen.', img: S, alt: 'An audience watching local films' },
+      { k: 'update', cat: 'Filmmaker Update', date: '[Date]', title: 'Certified Production Assistant Workshop', dek: 'The Production Assistant workshop returns, now with certification.', img: K, alt: 'A workshop in a Film Foundry classroom' },
+      { k: 'newsletter', cat: 'Newsletter', date: 'Nov 2025', title: 'November Newsletter, Plus a Major Announcement', dek: '[Excerpt from the newsletter]', img: M, alt: 'Filmmakers at a mixer' }
+    ];
+    const defs = [['all', 'All'], ['newsletter', 'Newsletter'], ['press', 'Press release'], ['spotlight', 'Foundry Spotlight'], ['update', 'Filmmaker Update'], ['office', 'Film Office']];
+    const c = this.state.c;
+    return {
+      tabs: defs.map(([k, label]) => ({ label, on: k === c, off: k !== c, pick: () => this.setState({ c: k }) })),
+      posts: c === 'all' ? all : all.filter((p) => p.k === c)
+    };
+  }
+}
+</script>
+</body>
+</html>

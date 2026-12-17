@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" preserveAspectRatio="xMidYMid slice">
+<defs><pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0 L0 0 0 80" fill="none" stroke="#dcdcef" stroke-width="1"/></pattern></defs>
+
+<rect width="1600" height="1000" fill="#f3f3fa"/><rect width="1600" height="1000" fill="url(#grid)"/>
+<path d="M0 620 C 200 600 330 700 520 660 S 820 520 980 560 S 1300 700 1600 640" fill="none" stroke="#b9c9e8" stroke-width="18"/>
+<g stroke="#a6a6a6" stroke-width="6" fill="none"><path d="M100 480 L1500 520"/><path d="M780 60 L820 960"/><path d="M200 180 L1400 880"/><path d="M1400 160 L260 860"/></g>
+<g stroke="#767676" stroke-width="10" fill="none"><path d="M40 470 L1560 515"/><path d="M790 20 L815 990"/></g>
+<rect x="640" y="380" width="340" height="250" fill="#cfb53b" opacity="0.25"/>
+<g font-family="Futura,Century Gothic,sans-serif" font-weight="800" fill="#010188" letter-spacing="2"><circle cx="800" cy="500" r="22" fill="#010188"/><text x="840" y="486" font-size="40">SPRINGFIELD</text><circle cx="470" cy="240" r="13" fill="#010188"/><text x="494" y="232" font-size="28">WILLARD</text><circle cx="1210" cy="250" r="13" fill="#010188"/><text x="1234" y="242" font-size="28">STRAFFORD</text><circle cx="360" cy="600" r="13" fill="#010188"/><text x="150" y="646" font-size="28">REPUBLIC</text><circle cx="610" cy="700" r="13" fill="#010188"/><text x="420" y="740" font-size="28">BATTLEFIELD</text><circle cx="770" cy="820" r="13" fill="#010188"/><text x="794" y="830" font-size="28">NIXA</text><circle cx="1000" cy="800" r="13" fill="#010188"/><text x="1024" y="810" font-size="28">OZARK</text><circle cx="1340" cy="600" r="13" fill="#010188"/><text x="1210" y="652" font-size="28">ROGERSVILLE</text></g>
+<g transform="translate(1440 820)"><circle r="54" fill="#fff" stroke="#010188" stroke-width="4"/><path d="M0 -40 L12 0 L0 -8 L-12 0Z" fill="#010188"/><text y="32" font-family="Futura,sans-serif" font-size="22" font-weight="800" fill="#010188" text-anchor="middle">N</text></g>
+</svg>

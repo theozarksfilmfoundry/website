@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site header</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400..900&amp;family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..800&amp;display=swap">
+<style>
+body{margin:0}
+.hdr{font-family:"Atkinson Hyperlegible Next","Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;color:#000000}
+.hdr a{transition:color .12s,background-color .12s,box-shadow .12s}
+.hdr a:focus-visible{outline:3px solid #010188;outline-offset:2px}
+.hdr a.nl{color:#000000;text-decoration:none;font-size:16px;line-height:1.25;font-weight:700;padding:10px 0}
+.hdr a.nl:hover{color:#010188;box-shadow:inset 0 -3px 0 #cfb53b}
+.hdr a.nla{color:#010188;box-shadow:inset 0 -3px 0 #010188}
+.hdr a.don{display:inline-flex;align-items:center;gap:8px;min-height:48px;box-sizing:border-box;padding:12px 24px;background:#010188;color:#ffffff;border:2px solid #010188;text-decoration:none;font-size:16px;font-weight:700;line-height:1.25}
+.hdr a.don:hover{background:#00006b;border-color:#00006b}
+</style>
+</helmet>
+<header class="hdr" style="width: 1440px; height: 96px; box-sizing: border-box; padding: 0 120px; display: flex; align-items: center; gap: 40px; background: #ffffff; border-bottom: 1px solid #d9d9d9">
+<a href="Main.dc.html" aria-label="The Ozarks Film Foundry, home" style="display: flex; flex-shrink: 0"><img src="/_blob/f5019d37ec717979dd61278466126b38" alt="The Ozarks Film Foundry" style="height: 52px; width: auto; display: block"></a>
+<nav aria-label="Main" style="display: flex; gap: 28px; flex-grow: 1; justify-content: flex-end; align-items: center">
+<sc-for list="{{nav}}" as="it" hint-placeholder-count="7">
+<sc-if value="{{it.on}}" hint-placeholder-val="{{false}}"><a class="nl nla" href="{{it.href}}" aria-current="page">{{it.label}}</a></sc-if>
+<sc-if value="{{it.off}}" hint-placeholder-val="{{true}}"><a class="nl" href="{{it.href}}">{{it.label}}</a></sc-if>
+</sc-for>
+</nav>
+<a class="don" href="Support.dc.html">Donate</a>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["none","events","venue","office","involved","news","about","contact"],"default":"none"},"$preview":{"width":1440,"height":96}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const a = this.props.active ?? 'none';
+    const items = [
+      { k: 'events', label: 'Programs & Events', href: 'Events.dc.html' },
+      { k: 'venue', label: 'The Venue', href: 'Venue.dc.html' },
+      { k: 'office', label: 'Film Office', href: 'FilmOffice.dc.html' },
+      { k: 'involved', label: 'Get Involved', href: 'GetInvolved.dc.html' },
+      { k: 'news', label: 'News', href: 'News.dc.html' },
+      { k: 'about', label: 'About', href: 'About.dc.html' },
+      { k: 'contact', label: 'Contact', href: 'Contact.dc.html' }
+    ];
+    return { nav: items.map((i) => ({ ...i, on: i.k === a, off: i.k !== a })) };
+  }
+}
+</script>
+</body>
+</html>

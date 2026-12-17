@@ -1,0 +1,30 @@
+{
+  "name": "ozarks-film-foundry-website",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "wix:check": "node scripts/wix-check.mjs"
+  },
+  "dependencies": {
+    "@wix/blog": "^1.0.762",
+    "@wix/events": "^1.0.1266",
+    "@wix/events-registration-core": "^1.13.0",
+    "@wix/forms": "^1.0.562",
+    "@wix/redirects": "^1.0.137",
+    "@wix/sdk": "^1.21.20",
+    "@wix/seatings": "^1.0.154",
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  }
+}

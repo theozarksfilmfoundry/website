@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="beam" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f1e3a0" stop-opacity="0.5"/><stop offset="1" stop-color="#f1e3a0" stop-opacity="0.05"/></linearGradient><radialGradient id="spill" cx="800" cy="360" r="760" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#cfb53b" stop-opacity="0.3"/><stop offset="1" stop-color="#cfb53b" stop-opacity="0"/></radialGradient><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></defs>
+
+<rect width="1600" height="1000" fill="#100f0d"/><rect width="1600" height="1000" fill="url(#spill)"/>
+<rect x="260" y="90" width="1080" height="470" fill="#f5efd2"/><rect x="260" y="90" width="1080" height="470" fill="#cfb53b" opacity="0.55"/>
+<path d="M260 560 L260 420 C 420 360 560 400 720 330 S 1040 300 1340 380 L1340 560Z" fill="#010188" opacity="0.8"/>
+<circle cx="1120" cy="220" r="60" fill="#fff8dc"/>
+<path d="M800 1000 L270 560 L1330 560 L1500 1000Z" fill="url(#beam)" opacity="0.35"/>
+<g fill="#050404">
+<path d="M0 1000 L0 820 Q 70 770 140 820 Q 210 760 280 820 Q 350 770 420 820 Q 490 760 560 820 Q 630 770 700 820 Q 770 760 840 820 Q 910 770 980 820 Q 1050 760 1120 820 Q 1190 770 1260 820 Q 1330 760 1400 820 Q 1470 770 1540 820 L1600 810 L1600 1000Z"/>
+<circle cx="140" cy="788" r="30"/><circle cx="700" cy="790" r="30"/><circle cx="1260" cy="788" r="30"/><circle cx="420" cy="784" r="32"/><circle cx="980" cy="782" r="33"/><circle cx="1520" cy="784" r="31"/>
+<path d="M0 1000 L0 930 Q 90 880 180 930 Q 270 870 360 930 Q 450 880 540 930 Q 630 870 720 930 Q 810 880 900 930 Q 990 870 1080 930 Q 1170 880 1260 930 Q 1350 870 1440 930 Q 1530 880 1600 920 L1600 1000Z"/>
+<circle cx="270" cy="896" r="36"/><circle cx="990" cy="896" r="36"/><circle cx="630" cy="890" r="38"/><circle cx="1350" cy="890" r="38"/></g><rect width="1600" height="1000" filter="url(#grain)" opacity="0.1"/>
+</svg>

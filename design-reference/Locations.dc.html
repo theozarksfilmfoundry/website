@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Locations &amp; Crew · Southwest Missouri Film Office</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400..900&amp;family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..800&amp;display=swap">
+<style>
+body{margin:0;background:#ffffff}
+.pg{font-family:"Atkinson Hyperlegible Next","Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;color:#000000;background:#ffffff}
+.pg a{color:#010188;text-decoration:underline;text-underline-offset:3px;transition:color .12s}
+.pg a:hover{color:#00006b}
+.pg :focus-visible{outline:3px solid #010188;outline-offset:2px}
+.h1,.h2,.h3,.bt,.eb{font-family:"League Spartan",Futura,"Century Gothic",system-ui,sans-serif;margin:0}
+.h1{font-size:48px;line-height:1.05;font-weight:800}
+.h2{font-size:36px;line-height:1.1;font-weight:800}
+.h3{font-size:24px;line-height:1.2;font-weight:700}
+.bt{font-size:22px;line-height:1.2;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+.eb{font-size:14px;line-height:1.2;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.lead{font-size:20px;line-height:1.5;margin:0}
+.body{font-size:17px;line-height:1.6;margin:0}
+.small{font-size:14px;line-height:1.5;margin:0}
+.mu{color:#4d4d4d}
+.pg .onb{background:#010188;color:#ffffff}
+.pg .onb a{color:#cfb53b}
+.pg .onb a:hover{color:#e0c653}
+.pg .onb :focus-visible{outline-color:#e0c653}
+.pg .onb .mu{color:#d6d6ee}
+.pg .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:48px;padding:12px 24px;border:2px solid #010188;background:#010188;color:#ffffff;font-family:inherit;font-size:16px;line-height:1.25;font-weight:700;text-decoration:none;transition:background-color .12s,border-color .12s,color .12s}
+.pg .btn:hover{background:#00006b;border-color:#00006b;color:#ffffff}
+.pg .btn2{background:transparent;color:#010188}
+.pg .btn2:hover{background:#e6e6f5;color:#010188;border-color:#010188}
+.pg .onb .btn{background:#cfb53b;border-color:#cfb53b;color:#000000}
+.pg .onb .btn:hover{background:#e0c653;border-color:#e0c653;color:#000000}
+.pg .onb .btn2{background:transparent;border-color:#ffffff;color:#ffffff}
+.pg .onb .btn2:hover{background:#14145a}
+.stps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.stps li{display:grid;grid-template-columns:72px 1fr;gap:16px;padding:24px 0;border-bottom:1px solid #d9d9d9}
+.n{font-family:"League Spartan",Futura,sans-serif;font-size:40px;line-height:1;font-weight:900;color:#010188}
+</style>
+</helmet>
+<div class="pg" data-root="" style="width: 1440px; height: 3390px; display: flex; flex-direction: column; overflow: hidden">
+<dc-import name="Header" active="office" hint-size="1440px,96px"></dc-import>
+
+<section class="onb" style="padding: 48px 120px 56px; display: flex; flex-direction: column; gap: 16px">
+<nav aria-label="Breadcrumb" class="small"><a href="FilmOffice.dc.html">Film Office</a> <span aria-hidden="true">/</span> <span aria-current="page">Locations &amp; crew</span></nav>
+<h1 class="h1">Filming in the Ozarks?</h1>
+<p class="lead" style="max-width: 760px">The location manager's toolbox: how permitting works in Springfield, where to find locations, and how to crew up locally.</p>
+</section>
+
+<section aria-labelledby="map" style="padding: 80px 120px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start">
+<div style="grid-column: span 4; display: flex; flex-direction: column; gap: 16px">
+<p class="eb mu">The area</p>
+<h2 id="map" class="h2">Springfield and its communities</h2>
+<p class="body">Springfield sits at the center of a metro of small towns, each with its own permits and its own look. Most are within half an hour of the Foundry.</p>
+<ul class="body" style="margin: 0; padding-left: 20px; columns: 2">
+<li>Springfield</li><li>Nixa</li><li>Ozark</li><li>Republic</li><li>Battlefield</li><li>Willard</li><li>Strafford</li><li>Rogersville</li>
+</ul>
+</div>
+<figure style="grid-column: 6 / span 7; margin: 0; display: flex; flex-direction: column; gap: 8px">
+<img src="/_blob/4151f30d1ea0fffcb9ddd24b34ee640f" alt="Map of Springfield, MO with Willard, Strafford, Republic, Battlefield, Nixa, Ozark and Rogersville around it" style="width: 100%; height: 480px; object-fit: cover; display: block; border: 1px solid #d9d9d9">
+<figcaption class="small mu">Placeholder map. Interactive map in production.</figcaption>
+</figure>
+</section>
+
+<div style="background: #cfb53b; padding: 24px 120px"><h2 class="bt">Springfield Permitting Process</h2></div>
+<section aria-label="Permitting steps" style="padding: 48px 120px 96px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start">
+<ol class="stps" style="grid-column: span 7">
+<li><span class="n" aria-hidden="true">1</span><div style="display: flex; flex-direction: column; gap: 6px"><h3 class="h3">Register your production</h3><p class="body">Start with the <a href="Register.dc.html">Southwest Missouri Film Office</a>. We'll flag what you need for each location.</p></div></li>
+<li><span class="n" aria-hidden="true">2</span><div style="display: flex; flex-direction: column; gap: 6px"><h3 class="h3">Scout and secure locations</h3><p class="body">Use the scouting letter to introduce yourself to owners, and get written permission for every private location.</p></div></li>
+<li><span class="n" aria-hidden="true">3</span><div style="display: flex; flex-direction: column; gap: 6px"><h3 class="h3">Apply for city permits</h3><p class="body">Public property, street use and parking need a city permit. Apply at least [10 business days] ahead.</p></div></li>
+<li><span class="n" aria-hidden="true">4</span><div style="display: flex; flex-direction: column; gap: 6px"><h3 class="h3">Notify neighbors</h3><p class="body">Let affected residents and businesses know when you'll shoot, for how long, and who to call.</p></div></li>
+<li><span class="n" aria-hidden="true">5</span><div style="display: flex; flex-direction: column; gap: 6px"><h3 class="h3">Send your insurance certificate</h3><p class="body">The city and most owners will ask to be named on your certificate of insurance.</p></div></li>
+</ol>
+<aside style="grid-column: 9 / span 4; display: flex; flex-direction: column; gap: 24px; padding-top: 24px">
+<div style="border: 1px solid #767676; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<h2 class="h3">Scouting letter</h2>
+<p class="body">A ready-to-send letter introducing your production to property owners, on Film Office letterhead.</p>
+<a href="Locations.dc.html" style="display: flex; align-items: center; gap: 10px; font-weight: 700"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"></path></svg>Download (DOCX)</a>
+</div>
+<div style="background: #e6e6f5; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<h2 class="h3">Need a permit list?</h2>
+<p class="body">Motor carrier, fuel and tax details are on one page.</p>
+<a href="Permits.dc.html" style="font-weight: 700">Permits, fees &amp; taxes</a>
+</div>
+</aside>
+</section>
+
+<section id="crew" aria-labelledby="db" style="background: #e6e6f5; padding: 96px 120px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px"><p class="eb mu">Databases</p><h2 id="db" class="h2">Find locations, crew and services</h2><p class="body">The statewide databases are run by the Missouri Film Office. Our regional crew list is run by the Foundry.</p></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+<article style="background: #ffffff; display: flex; flex-direction: column"><img src="/_blob/0f201376592e556b5efc2262799f1b85" alt="Bluffs over a lake" style="width: 100%; height: 180px; object-fit: cover; display: block"><div style="padding: 24px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1"><h3 class="h3">Location database</h3><p class="body">Search Missouri's statewide library of film locations by type and region.</p><a class="btn" href="https://mofilm.org" style="margin-top: auto; align-self: flex-start">Search locations<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"></path></svg></a></div></article>
+<article style="background: #ffffff; display: flex; flex-direction: column"><img src="/_blob/81f65e6209c424fb840d6a57818093b6" alt="A crew at work" style="width: 100%; height: 180px; object-fit: cover; display: block"><div style="padding: 24px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1"><h3 class="h3">Production services</h3><p class="body">Crew, vendors, rentals and services across Missouri, from the state database.</p><a class="btn" href="https://mofilm.org" style="margin-top: auto; align-self: flex-start">Find crew &amp; vendors<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"></path></svg></a></div></article>
+<article style="background: #ffffff; display: flex; flex-direction: column"><img src="/_blob/2e274d0fe8079c78a060577f9aa4e6f5" alt="Local filmmakers at a mixer" style="width: 100%; height: 180px; object-fit: cover; display: block"><div style="padding: 24px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1"><h3 class="h3">Regional crew list</h3><p class="body">Local filmmakers and crew who want to be considered for projects in the region.</p><a class="btn btn2" href="Submit.dc.html" style="margin-top: auto; align-self: flex-start">Join the crew list</a></div></article>
+</div>
+</section>
+
+<section class="onb" aria-labelledby="own" style="padding: 64px 120px; display: flex; justify-content: space-between; align-items: center; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px"><h2 id="own" class="h2">Own a great location?</h2><p class="body">Get your property in front of scouts, and learn what to ask before you say yes.</p></div>
+<a class="btn" href="Residents.dc.html">List your property</a>
+</section>
+
+<div style="flex-grow: 1"></div>
+<dc-import name="Footer" hint-size="1440px,520px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3390}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

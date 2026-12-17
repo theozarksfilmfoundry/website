@@ -1,0 +1,116 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import WixForm from "../../components/WixForm.astro";
+import { site, telHref, mailHref } from "../../data/site";
+
+const office = site.filmOffice;
+
+// What the registration form asks about, in order. The fields themselves are edited in Wix.
+const steps: string[] = ["The production", "Schedule & places", "What you need", "Contacts"];
+
+const reasons: string[] = [
+  "One contact for every city and county you shoot in",
+  "Location suggestions and scouting help",
+  "Crew and vendor referrals",
+  "Guidance on the Missouri tax credit",
+];
+---
+
+<Base
+  title="Register a Production"
+  description="Registering is free and takes about ten minutes. It lets us line up permits, locations and local crew before you arrive."
+  active="office"
+>
+  <PageHead
+    compact
+    title="Register Your Production"
+    lead="Registering is free and takes about ten minutes. It lets us line up permits, locations and local crew before you arrive."
+  >
+    <nav slot="crumbs" aria-label="Breadcrumb" class="small crumbs">
+      <a href="/film-office">Film Office</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Register a production</span>
+    </nav>
+  </PageHead>
+
+  <section class="sec sec--sm">
+    <div class="wrap g12 items-start">
+      <ol class="s3 rsteps" aria-label="Registration steps">
+        {
+          steps.map((label, i) => (
+            <li>
+              <span class="dot" aria-hidden="true">{i + 1}</span>
+              {label}
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="s6 rform">
+        <h2 class="sr-only">Production registration</h2>
+        <WixForm form="registerProduction" submitLabel="Submit registration" />
+      </div>
+
+      <aside class="s3 stack gap-6">
+        <div class="panel bg-gold-soft gap-3">
+          <h2 class="h3 h3--sm">Why register?</h2>
+          <ul class="body why">
+            {reasons.map((r) => <li>{r}</li>)}
+          </ul>
+        </div>
+        <div class="stack gap-2">
+          <h2 class="h3 h3--sm">Questions?</h2>
+          <p class="body">
+            <a href={telHref(office.phone)}>{office.phone}</a><br />
+            <a href={mailHref(office.email)}>{office.email}</a>
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .rsteps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .rsteps > li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-left: 4px solid var(--line);
+    font-size: 17px;
+  }
+  .dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 9999px;
+    border: 2px solid var(--line-strong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .why {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  @media (min-width: 900px) {
+    .rform {
+      padding-inline: 16px;
+    }
+  }
+</style>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site footer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400..900&amp;family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..800&amp;display=swap">
+<style>
+body{margin:0}
+.ftr{font-family:"Atkinson Hyperlegible Next","Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;color:#ffffff}
+.ftr a{color:#ffffff;text-decoration:underline;text-decoration-color:#cfb53b;text-underline-offset:4px;transition:color .12s}
+.ftr a:hover{color:#cfb53b}
+.ftr a:focus-visible,.ftr input:focus-visible,.ftr button:focus-visible{outline:3px solid #e0c653;outline-offset:2px}
+.ftr .eb{font-family:"League Spartan",Futura,"Century Gothic",system-ui,sans-serif;font-size:14px;line-height:1.2;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#cfb53b;margin:0}
+.ftr ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:16px;line-height:1.3}
+.ftr .sub{box-sizing:border-box;min-height:48px;padding:12px 20px;background:#cfb53b;color:#000000;border:2px solid #cfb53b;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:background-color .12s}
+.ftr .sub:hover{background:#e0c653;border-color:#e0c653}
+.ftr .fin{box-sizing:border-box;flex-grow:1;min-height:48px;padding:11px 14px;border:1px solid #ffffff;background:#010188;color:#ffffff;font-family:inherit;font-size:17px}
+.ftr .fin::placeholder{color:#c9c9ea}
+</style>
+</helmet>
+<footer class="ftr" style="width: 1440px; height: 520px; box-sizing: border-box; padding: 64px 120px 32px; display: flex; flex-direction: column; gap: 48px; background: #010188">
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px">
+<div style="grid-column: span 4; display: flex; flex-direction: column; gap: 24px">
+<div style="background: #ffffff; padding: 16px 20px; align-self: flex-start"><img src="/_blob/f5019d37ec717979dd61278466126b38" alt="The Ozarks Film Foundry" style="height: 44px; width: auto; display: block"></div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; max-width: 340px">Serving, connecting, building and educating filmmakers across the Ozarks since 2022.</p>
+<form style="display: flex; flex-direction: column; gap: 8px">
+<label for="ftr-email" style="font-size: 16px; font-weight: 700">Get the monthly newsletter</label>
+<div style="display: flex; gap: 8px">
+<input id="ftr-email" class="fin" type="email" placeholder="you@example.com">
+<button class="sub" type="submit">Subscribe</button>
+</div>
+</form>
+</div>
+<nav aria-label="Learn and connect" style="grid-column: span 2; display: flex; flex-direction: column; gap: 16px">
+<p class="eb">Learn &amp; Connect</p>
+<ul><li><a href="Programs.dc.html">Programs</a></li><li><a href="Events.dc.html">Events calendar</a></li><li><a href="Programs.dc.html">Filmmakers Showcase</a></li><li><a href="Submit.dc.html">Submit an event</a></li></ul>
+</nav>
+<nav aria-label="The venue" style="grid-column: span 2; display: flex; flex-direction: column; gap: 16px">
+<p class="eb">The Venue</p>
+<ul><li><a href="Venue.dc.html">Spaces &amp; pricing</a></li><li><a href="Book.dc.html">Book the venue</a></li><li><a href="Venue.dc.html">Terms of Use</a></li><li><a href="Venue.dc.html">Rental Kit</a></li></ul>
+</nav>
+<nav aria-label="Film office" style="grid-column: span 2; display: flex; flex-direction: column; gap: 16px">
+<p class="eb">Film Office</p>
+<ul><li><a href="Register.dc.html">Register a production</a></li><li><a href="Permits.dc.html">Permits &amp; fees</a></li><li><a href="Locations.dc.html">Locations &amp; crew</a></li><li><a href="Residents.dc.html">For property owners</a></li></ul>
+</nav>
+<nav aria-label="The Foundry" style="grid-column: span 2; display: flex; flex-direction: column; gap: 16px">
+<p class="eb">The Foundry</p>
+<ul><li><a href="About.dc.html">About us</a></li><li><a href="GetInvolved.dc.html">Get involved</a></li><li><a href="Support.dc.html">Support us</a></li><li><a href="News.dc.html">News</a></li><li><a href="Contact.dc.html">Contact</a></li></ul>
+</nav>
+</div>
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; padding-top: 24px; border-top: 1px solid #3a3aa6; font-size: 14px; line-height: 1.5">
+<p style="grid-column: span 4; margin: 0"><strong>The Film Foundry &amp; TOFF</strong><br>1300 W Poplar St, Springfield, MO 65802<br><a href="Contact.dc.html">417-397-9808</a> · <a href="Contact.dc.html">info@ozarksfilmfoundry.org</a></p>
+<p style="grid-column: span 4; margin: 0"><strong>Southwest Missouri Film Office</strong><br>325 Park Central East, Ste 303, Springfield, MO 65806<br><a href="Contact.dc.html">417-397-4325</a> · <a href="Contact.dc.html">contactus@swmfo.org</a></p>
+<div style="grid-column: span 4; display: flex; flex-direction: column; gap: 12px; align-items: flex-end; text-align: right">
+<div style="display: flex; gap: 16px">
+<a href="https://facebook.com" aria-label="Facebook" style="display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+<a href="https://instagram.com" aria-label="Instagram" style="display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><path d="M17.5 6.5h.01"></path></svg></a>
+<a href="https://youtube.com" aria-label="YouTube" style="display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"></rect><path d="M10 9l5 3-5 3z"></path></svg></a>
+</div>
+<p style="margin: 0">© 2026 The Ozarks Film Foundry, a 501(c)(3) nonprofit · <a href="Contact.dc.html">Accessibility</a> · <a href="Contact.dc.html">Privacy</a></p>
+</div>
+</div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":520}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

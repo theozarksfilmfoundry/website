@@ -1,0 +1,213 @@
+---
+// One event's page, in the dark "screening room" theme. A page is built for every event in
+// Wix (upcoming and past). The title, date, place, description and picture all come from the
+// event in Wix; the Tickets / RSVP box is drawn live in the visitor's browser
+// (src/scripts/event-registration.ts) so it always shows the current availability.
+import Base from "../../layouts/Base.astro";
+import EventCard from "../../components/EventCard.astro";
+import { eventPath, getEvent, getEvents } from "../../lib/wix-content";
+import fallback from "../../assets/illustrations/screening-audience.svg";
+
+export async function getStaticPaths() {
+  const { upcoming, past } = await getEvents();
+  return [...upcoming, ...past].map((event) => ({ params: { slug: event.slug }, props: { summary: event } }));
+}
+
+const { summary } = Astro.props;
+const event = (await getEvent(summary.slug)) ?? null;
+const view = event ?? summary;
+const { upcoming } = await getEvents();
+const more = upcoming.filter((e) => e.id !== view.id).slice(0, 3);
+const ended = view.status === "ENDED";
+const pageUrl = new URL(eventPath(view.slug), Astro.site).href;
+const directions = event?.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(event.address)}` : "";
+const registerLabel = view.registrationType === "TICKETING" ? "Get tickets" : view.registrationType === "RSVP" ? "Register now" : "Registration";
+const boxTitle = view.registrationType === "TICKETING" ? "Tickets" : "Registration";
+---
+
+<Base title={view.title} description={view.shortDescription || `${view.title}. ${view.dateLabel}.`} active="events" image={view.imageUrl || undefined} dark>
+  <div class="scr">
+    <section class="wrap hero" aria-labelledby="ev-title">
+      <div class="stack gap-6 hero__copy">
+        <nav aria-label="Breadcrumb" class="small crumbs">
+          <a href="/events">Programs &amp; Events</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{view.title}</span>
+        </nav>
+        <div class="row gap-2">
+          {ended && <span class="tag tag--grey">Past event</span>}
+          {view.categories.map((c) => <span class="tag tag--gold">{c.name}</span>)}
+        </div>
+        <h1 id="ev-title" class="display">{view.title}</h1>
+        {view.shortDescription && <p class="lead mu">{view.shortDescription}</p>}
+        <ul class="facts">
+          <li>
+            <strong>{view.dateLabel}</strong>
+            {event?.showTimeZone && event.timeZoneId && <span class="mu"> ({event.timeZoneId.replace(/_/g, " ")})</span>}
+          </li>
+          {
+            (view.locationName || event?.address) && (
+              <li>
+                {view.locationName && <strong>{view.locationName}</strong>}
+                {event?.address && event.address !== view.locationName && <span>{view.locationName ? ", " : ""}{event.address}</span>}
+              </li>
+            )
+          }
+          {view.priceLabel && <li><strong>{view.priceLabel}</strong></li>}
+        </ul>
+        {
+          !ended && (
+            <div class="row gap-3">
+              {view.registrationType !== "NONE" && <a class="btn" href="#tickets">{registerLabel}</a>}
+              {event?.addToCalendar.google && <a class="btn btn2" href={event.addToCalendar.google} target="_blank" rel="noopener">Add to calendar</a>}
+            </div>
+          )
+        }
+      </div>
+      <div class="hero__media">
+        <img class="cover" src={view.imageUrl || fallback.src} alt="" decoding="async" />
+        <div class="sprockets sprockets--v" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="wrap g12 body-sec">
+      <div class="s7 stack gap-6">
+        <h2 class="h2">About this event</h2>
+        {
+          event?.aboutHtml ? (
+            <div class="rich" set:html={event.aboutHtml} />
+          ) : event?.aboutParagraphs.length ? (
+            <div class="rich">{event.aboutParagraphs.map((p) => <p>{p}</p>)}</div>
+          ) : (
+            <p class="body mu">{view.shortDescription || "More details are coming soon."}</p>
+          )
+        }
+      </div>
+
+      <aside class="s4 at9 stack gap-6" aria-label="Registration and location">
+        <div id="tickets" class="card">
+          <div class="card__body">
+            <h2 class="h3">{boxTitle}</h2>
+            <div data-event-registration={view.slug}>
+              <div class="skeleton" role="status" aria-label="Checking availability" style="min-height: 96px"></div>
+              <noscript><p class="small">Registration needs JavaScript. You can also email us to register.</p></noscript>
+            </div>
+          </div>
+        </div>
+
+        {
+          (view.locationName || event?.address) && (
+            <div class="card">
+              <div class="card__body">
+                <p class="eb eb--sm mu">Where</p>
+                <h2 class="h3 h3--sm">{view.locationName || "Location"}</h2>
+                {event?.address && <p class="small mu">{event.address}</p>}
+                {directions && <a class="more" href={directions} target="_blank" rel="noopener">Get directions</a>}
+              </div>
+            </div>
+          )
+        }
+
+        <div class="small row gap-4 items-center">
+          <span class="mu">Share:</span>
+          <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`} target="_blank" rel="noopener">Facebook</a>
+          <a href={`mailto:?subject=${encodeURIComponent(view.title)}&body=${encodeURIComponent(pageUrl)}`}>Email</a>
+          <button type="button" class="linklike" data-copy-link={pageUrl}>Copy link</button>
+        </div>
+      </aside>
+    </section>
+
+    {
+      more.length > 0 && (
+        <section class="wrap more-sec" aria-labelledby="more">
+          <div class="between items-end">
+            <h2 id="more" class="h2">More coming up</h2>
+            <a class="more" href="/events">See the full calendar</a>
+          </div>
+          <div class="cols3">{more.map((e) => <EventCard event={e} />)}</div>
+        </section>
+      )
+    }
+  </div>
+</Base>
+
+<script>
+  import { mountEventRegistration } from "../../scripts/event-registration";
+  mountEventRegistration();
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy-link]")) {
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copyLink ?? location.href);
+        button.textContent = "Link copied";
+      } catch {
+        button.textContent = "Couldn't copy";
+      }
+    });
+  }
+</script>
+
+<style>
+  .scr {
+    background: var(--surface);
+    color: var(--text);
+  }
+  .hero {
+    display: grid;
+    gap: 40px;
+    padding-block: 48px 64px;
+  }
+  .hero__media {
+    display: flex;
+    min-height: 260px;
+  }
+  .hero__media img {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    max-height: 520px;
+  }
+  @media (min-width: 900px) {
+    .hero {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 48px;
+      align-items: center;
+      padding-block: 64px 80px;
+    }
+  }
+  .facts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 18px;
+  }
+  .facts li {
+    padding-left: 18px;
+    border-left: 3px solid var(--accent);
+  }
+  .body-sec {
+    padding-block: 64px;
+    border-top: 1px solid var(--line);
+    row-gap: 48px;
+  }
+  .more-sec {
+    padding-block: 64px 96px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .linklike {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    font-weight: 700;
+    color: var(--link);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+</style>

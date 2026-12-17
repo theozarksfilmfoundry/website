@@ -1,0 +1,18 @@
+---
+// Shown when someone follows a link to a page that doesn't exist.
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Page not found" description="That page isn't here.">
+  <section class="sec">
+    <div class="wrap stack gap-6" style="max-width: 760px">
+      <p class="eb mu">Cut! · 404</p>
+      <h1 class="display">That scene isn't in the script.</h1>
+      <p class="lead">The page you're looking for has moved or never existed.</p>
+      <div class="row gap-3">
+        <a class="btn" href="/">Back to the home page</a>
+        <a class="btn btn2" href="/events">See what's on</a>
+      </div>
+    </div>
+  </section>
+</Base>

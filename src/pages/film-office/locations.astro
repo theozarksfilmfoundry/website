@@ -1,0 +1,246 @@
+---
+// Film Office → Locations & crew: the area map, Springfield's permitting steps,
+// and the location / crew / services databases.
+import { Image } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import regionMap from "../../assets/illustrations/region-map.svg";
+import lakeBluffs from "../../assets/illustrations/lake-bluffs.svg";
+import crewSunset from "../../assets/illustrations/crew-sunset.svg";
+import mixer from "../../assets/illustrations/mixer-string-lights.svg";
+
+/** Towns listed beside the map. */
+const communities: string[] = ["Springfield", "Nixa", "Ozark", "Republic", "Battlefield", "Willard", "Strafford", "Rogersville"];
+
+interface Step {
+  title: string;
+  /** May contain a link. */
+  html: string;
+}
+
+/** The permitting steps, in order. They are numbered automatically. */
+const steps: Step[] = [
+  {
+    title: "Register your production",
+    html: `Start with the <a href="/film-office/register">Southwest Missouri Film Office</a>. We'll flag what you need for each location.`,
+  },
+  {
+    title: "Scout and secure locations",
+    html: "Use the scouting letter to introduce yourself to owners, and get written permission for every private location.",
+  },
+  {
+    title: "Apply for city permits",
+    html: "Public property, street use and parking need a city permit. Apply at least [10 business days] ahead.",
+  },
+  {
+    title: "Notify neighbors",
+    html: "Let affected residents and businesses know when you'll shoot, for how long, and who to call.",
+  },
+  {
+    title: "Send your insurance certificate",
+    html: "The city and most owners will ask to be named on your certificate of insurance.",
+  },
+];
+
+interface Database {
+  title: string;
+  text: string;
+  image: ImageMetadata;
+  alt: string;
+  cta: string;
+  href: string;
+  /** True when the link leaves this website (shows the "opens elsewhere" icon). */
+  external: boolean;
+}
+
+/** The three database cards. */
+const databases: Database[] = [
+  {
+    title: "Location database",
+    text: "Search Missouri's statewide library of film locations by type and region.",
+    image: lakeBluffs,
+    alt: "Bluffs over a lake",
+    cta: "Search locations",
+    href: "https://mofilm.org",
+    external: true,
+  },
+  {
+    title: "Production services",
+    text: "Crew, vendors, rentals and services across Missouri, from the state database.",
+    image: crewSunset,
+    alt: "A crew at work",
+    cta: "Find crew & vendors",
+    href: "https://mofilm.org",
+    external: true,
+  },
+  {
+    title: "Regional crew list",
+    text: "Local filmmakers and crew who want to be considered for projects in the region.",
+    image: mixer,
+    alt: "Local filmmakers at a mixer",
+    cta: "Join the crew list",
+    href: "/submit",
+    external: false,
+  },
+];
+---
+
+<Base
+  title="Locations & Crew"
+  description="The location manager's toolbox: how permitting works in Springfield, where to find locations, and how to crew up locally."
+  active="office"
+>
+  <PageHead
+    compact
+    title="Filming in the Ozarks?"
+    lead="The location manager's toolbox: how permitting works in Springfield, where to find locations, and how to crew up locally."
+  >
+    <nav slot="crumbs" aria-label="Breadcrumb" class="small crumbs">
+      <a href="/film-office">Film Office</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Locations &amp; crew</span>
+    </nav>
+  </PageHead>
+
+  <section class="sec--sm" aria-labelledby="map">
+    <div class="wrap g12 items-start">
+      <div class="s4 stack gap-4">
+        <p class="eb mu">The area</p>
+        <h2 id="map" class="h2">Springfield and its communities</h2>
+        <p class="body">
+          Springfield sits at the center of a metro of small towns, each with its own permits and its own look. Most are within half an hour of the
+          Foundry.
+        </p>
+        <ul class="body towns">
+          {communities.map((town) => <li>{town}</li>)}
+        </ul>
+      </div>
+      <figure class="s7 at6 stack gap-2">
+        <Image
+          class="cover map"
+          src={regionMap}
+          alt="Map of Springfield, MO with Willard, Strafford, Republic, Battlefield, Nixa, Ozark and Rogersville around it"
+          widths={[480, 800, 1400]}
+          sizes="(min-width: 900px) 690px, 100vw"
+        />
+        <figcaption class="small mu">Placeholder map. Interactive map in production.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="band">
+    <div class="wrap"><h2 class="bt">Springfield Permitting Process</h2></div>
+  </div>
+  <section class="permit" aria-label="Permitting steps">
+    <div class="wrap g12 items-start">
+      <ol class="steps s7">
+        {
+          steps.map((step) => (
+            <li>
+              <div class="stack gap-2">
+                <h3 class="h3">{step.title}</h3>
+                <p class="body" set:html={step.html} />
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <aside class="s4 at9 stack gap-6 side">
+        <div class="panel gap-3 outlined">
+          <h2 class="h3">Scouting letter</h2>
+          <p class="body">A ready-to-send letter introducing your production to property owners, on Film Office letterhead.</p>
+          <a class="strong row gap-3" href="/film-office/locations">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"></path></svg>
+            Download (DOCX)
+          </a>
+        </div>
+        <div class="panel gap-3 bg-blue-soft">
+          <h2 class="h3">Need a permit list?</h2>
+          <p class="body">Motor carrier, fuel and tax details are on one page.</p>
+          <a class="strong" href="/film-office/permits">Permits, fees &amp; taxes</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="crew" class="sec bg-blue-soft" aria-labelledby="db">
+    <div class="wrap stack" style="--gap: 40px">
+      <div class="stack gap-3" style="max-width: 720px">
+        <p class="eb mu">Databases</p>
+        <h2 id="db" class="h2">Find locations, crew and services</h2>
+        <p class="body">The statewide databases are run by the Missouri Film Office. Our regional crew list is run by the Foundry.</p>
+      </div>
+      <div class="cols3">
+        {
+          databases.map((db) => (
+            <article class="card plain">
+              <Image class="cover" style="--h: 180px" src={db.image} alt={db.alt} widths={[400, 800]} sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw" />
+              <div class="card__body">
+                <h3 class="h3">{db.title}</h3>
+                <p class="body">{db.text}</p>
+                <a class:list={["btn", "push", { btn2: !db.external }]} href={db.href} style="align-self: flex-start">
+                  {db.cta}
+                  {db.external && (
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"></path></svg>
+                  )}
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="onb sec--sm" aria-labelledby="own">
+    <div class="wrap between" style="align-items: center">
+      <div class="stack gap-3" style="max-width: 720px">
+        <h2 id="own" class="h2">Own a great location?</h2>
+        <p class="body">Get your property in front of scouts, and learn what to ask before you say yes.</p>
+      </div>
+      <a class="btn" href="/film-office/residents">List your property</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .towns {
+    padding-left: 20px;
+    columns: 2;
+  }
+  figure :global(.map) {
+    height: clamp(260px, 60vw, 480px);
+    border: 1px solid var(--line);
+  }
+  .permit {
+    padding-block: 24px var(--section);
+  }
+  /* This page numbers its steps 1–5 in the heavier display weight. */
+  .steps > li {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+  .steps > li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .steps > li::before {
+    content: counter(step);
+    font-size: 40px;
+    font-weight: 900;
+  }
+  .outlined {
+    border: 1px solid var(--line-strong);
+  }
+  .plain {
+    border: 0;
+  }
+  @media (min-width: 900px) {
+    .side {
+      padding-top: 24px;
+    }
+  }
+  @media (max-width: 480px) {
+    .steps > li {
+      grid-template-columns: 44px minmax(0, 1fr);
+    }
+  }
+</style>

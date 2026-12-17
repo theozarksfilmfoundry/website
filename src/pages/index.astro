@@ -1,0 +1,459 @@
+---
+// The home page. The "Call Sheet" table and the newsroom block are filled from Wix
+// (Events and Blog) each time the site is built; everything else is written here.
+import Base from "../layouts/Base.astro";
+import Arrow from "../components/Arrow.astro";
+import WixUnavailable from "../components/WixUnavailable.astro";
+import { Image } from "astro:assets";
+import { categoryOf, dateBadge, eventPath, getEvents, getNews, newsPath } from "../lib/wix-content";
+
+import heroRidge from "../assets/illustrations/hero-ridge.svg";
+import crewSunset from "../assets/illustrations/crew-sunset.svg";
+import marquee from "../assets/illustrations/downtown-marquee.svg";
+import lakeBluffs from "../assets/illustrations/lake-bluffs.svg";
+import cameraLens from "../assets/illustrations/camera-lens.svg";
+import classroom from "../assets/photos/workshop-classroom.jpg";
+import stage from "../assets/photos/studio-1-stage.jpg";
+import seating from "../assets/photos/studio-1-seating.jpg";
+import infoTable from "../assets/photos/info-table.jpg";
+
+const events = await getEvents();
+const news = await getNews();
+
+const callSheet = events.upcoming.slice(0, 5);
+const [leadPost, ...morePosts] = news.posts;
+const sidePosts = morePosts.slice(0, 3);
+const leadCategory = leadPost && categoryOf(leadPost, news.categories);
+
+/** The link wording for an event, from how people register for it in Wix. */
+const actionFor = (type: string): string => (type === "TICKETING" ? "Get tickets" : type === "RSVP" ? "Register" : "Details");
+
+const doors = [
+  {
+    image: classroom,
+    alt: "Students at a Film Foundry workshop on the three stages of production",
+    eyebrow: "Learn & Connect",
+    title: "Workshops, mixers and screenings",
+    body: "Hands-on classes taught by working crew, monthly mixers around Springfield, and the Filmmakers Showcase for local work.",
+    link: "See programs & events",
+    href: "/programs",
+  },
+  {
+    image: stage,
+    alt: "The Studio 1 stage under red and blue light",
+    eyebrow: "The Film Foundry",
+    title: "A stage, classrooms and a podcast room",
+    body: "Rent Studio 1, our 70-seat black box theatre, from $50 an hour. Or book a classroom, the podcast room or the warehouse floor.",
+    link: "Tour the venue",
+    href: "/venue",
+  },
+  {
+    image: crewSunset,
+    alt: "A camera operator and boom operator shooting at sunset in an open field",
+    eyebrow: "Southwest Missouri Film Office",
+    title: "Bring your production to the Ozarks",
+    body: "Register your production, get help with permits, and find locations, crew and services across Southwest Missouri.",
+    link: "Start with the Film Office",
+    href: "/film-office",
+  },
+];
+
+const stills = [
+  { image: marquee, alt: "A theatre marquee lit up on a downtown street at night", caption: "01 · Downtown Springfield" },
+  { image: lakeBluffs, alt: "Wooded bluffs over a lake at golden hour", caption: "02 · Lakes & bluffs" },
+  { image: crewSunset, alt: "A crew shooting in open country at sunset", caption: "03 · Open country" },
+  { image: seating, alt: "Studio 1 set with rows of chairs facing the stage", caption: "04 · Studio 1, W Poplar St" },
+];
+
+const ways = [
+  { title: "Volunteer", body: "Run events, join a committee, work a screening.", label: "Volunteer with us", href: "/get-involved#vol", primary: false },
+  { title: "Join the Foundry", body: "Stay close to classes, crew calls and projects across the region.", label: "Join the Foundry", href: "/get-involved#join", primary: false },
+  { title: "Give", body: "Fund training, gear and free public programs.", label: "Donate now", href: "/support", primary: true },
+];
+---
+
+<Base>
+  <section class="onb hero" aria-label="Introduction">
+    <Image class="hero__img" src={heroRidge} alt="A film crew silhouetted on an Ozarks ridge at dusk, the Springfield skyline behind them" loading="eager" />
+    <div class="hero__frame" aria-hidden="true">
+      <span class="corner corner--tl"></span><span class="corner corner--tr"></span>
+      <span class="corner corner--bl"></span><span class="corner corner--br"></span>
+      <span class="hud hud--tl"><span class="rec"></span>REC · 00:37:12:09</span>
+      <span class="hud hud--tr">A-CAM · 24 FPS · ISO 800</span>
+      <span class="hud hud--bl">37.2090° N · 93.2923° W · Springfield, MO</span>
+      <span class="hud hud--br">Scene 01 · Take 2026</span>
+    </div>
+    <div class="hero__copy">
+      <div class="wrap"><div class="stack gap-6" style="max-width: 620px">
+        <p class="eb eb--gold">The Ozarks Film Foundry</p>
+        <h1 class="display display--xl">The Ozarks<br />Are Rolling.</h1>
+        <p class="lead" style="max-width: 560px">
+          We serve, connect, build and educate filmmakers across the Ozarks — with classes that get you on set, a stage you can rent by the hour, and a film
+          office that helps productions shoot here.
+        </p>
+        <div class="row gap-4" style="padding-top: 8px">
+          <a class="btn" href="/events">See what's on</a>
+          <a class="btn btn2" href="/film-office">Film in the Ozarks</a>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="doors">
+    <div class="wrap stack gap-12">
+      <div class="between items-end">
+        <div class="stack gap-4" style="max-width: 720px">
+          <p class="eb mu">Three ways in</p>
+          <h2 id="doors" class="h2">Whatever brought you here, there's a door for it.</h2>
+        </div>
+        <p class="body mu" style="max-width: 420px">One foundation, three parts: programs for filmmakers, a venue for everyone, and a film office for productions.</p>
+      </div>
+      <div class="cols3">
+        {
+          doors.map((door) => (
+            <article class="card">
+              <Image class="cover" style="--h: 240px" src={door.image} alt={door.alt} widths={[400, 800]} sizes="(min-width: 900px) 400px, 100vw" />
+              <div class="card__body">
+                <p class="eb eb--sm mu">{door.eyebrow}</p>
+                <h3 class="h3">{door.title}</h3>
+                <p class="body">{door.body}</p>
+                <a class="more" href={door.href}>
+                  {door.link}
+                  <Arrow />
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <div class="band">
+    <div class="wrap">
+      <h2 class="bt">Call Sheet · What's On</h2>
+    </div>
+  </div>
+  <section class="sec--sm" aria-label="Upcoming events">
+    <div class="wrap stack gap-8">
+      {
+        !events.ok ? (
+          <WixUnavailable what="the calendar" />
+        ) : callSheet.length === 0 ? (
+          <p class="lead">Nothing is on the calendar right now. New workshops and screenings are announced in the newsletter.</p>
+        ) : (
+          <table class="cs cs--stack">
+            <thead>
+              <tr>
+                <th scope="col">Call</th>
+                <th scope="col">Scene</th>
+                <th scope="col">Location</th>
+                <th scope="col">Dept</th>
+                <th scope="col">
+                  <span class="sr-only">Action</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {callSheet.map((event) => {
+                const badge = dateBadge(event);
+                return (
+                  <tr>
+                    <td class="nowrap">
+                      {badge ? (
+                        <>
+                          <strong>
+                            {badge.weekday}, {badge.month} {badge.day}
+                          </strong>
+                          <br />
+                          <span class="mu">{badge.time}</span>
+                        </>
+                      ) : (
+                        <strong>{event.dateLabel}</strong>
+                      )}
+                    </td>
+                    <td>
+                      <strong>{event.title}</strong>
+                      {event.shortDescription && (
+                        <>
+                          <br />
+                          <span class="mu">{event.shortDescription}</span>
+                        </>
+                      )}
+                    </td>
+                    <td>{event.locationName}</td>
+                    <td>{event.categories[0] && <span class="tag tag--gold">{event.categories[0].name}</span>}</td>
+                    <td class="nowrap">
+                      <a class="more" href={eventPath(event.slug)} aria-label={`${actionFor(event.registrationType)}: ${event.title}`}>
+                        {actionFor(event.registrationType)}
+                        <Arrow />
+                      </a>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        )
+      }
+      <div class="row gap-4">
+        <a class="btn" href="/events">See the full calendar</a>
+        <a class="btn btn2" href="/submit">Submit your event</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="onb sec" aria-labelledby="locs">
+    <div class="wrap g12 items-end">
+      <div class="s7 stack gap-4">
+        <p class="eb eb--gold">Shot in the Ozarks</p>
+        <h2 id="locs" class="h2">Main streets, lake bluffs, open country and a stage downtown. The Ozarks play a lot of parts.</h2>
+      </div>
+      <div class="s4 at9 stack gap-5">
+        <p class="body">
+          The Southwest Missouri Film Office helps productions find locations, permits and local crew, and helps property owners get their places in front of
+          scouts.
+        </p>
+        <div class="row gap-3">
+          <a class="btn" href="/film-office/register">Register a production</a>
+          <a class="btn btn2" href="/film-office/residents">List your property</a>
+        </div>
+      </div>
+    </div>
+    <div class="strip">
+      <div class="sprockets" style="--sprocket: #010188" aria-hidden="true"></div>
+      <ul class="strip__frames" aria-label="Location stills">
+        {
+          stills.map((still) => (
+            <li>
+              <figure>
+                <Image class="cover" style="--h: 260px" src={still.image} alt={still.alt} widths={[400, 800]} sizes="(min-width: 900px) 340px, 80vw" />
+                <figcaption class="hud">{still.caption}</figcaption>
+              </figure>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="sprockets" style="--sprocket: #010188" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="newsroom">
+    <div class="wrap stack gap-10">
+      <div class="between items-end">
+        <div class="stack gap-4">
+          <p class="eb mu">From the newsroom</p>
+          <h2 id="newsroom" class="h2">News, newsletters and spotlights</h2>
+        </div>
+        <a class="more" href="/news">All news <Arrow /></a>
+      </div>
+      {
+        !news.ok ? (
+          <WixUnavailable what="the news" />
+        ) : !leadPost ? (
+          <p class="lead">No posts yet. News, newsletters and spotlights will appear here.</p>
+        ) : (
+          <div class="g12">
+            <article class="s7 bg-gold-soft lead-post">
+              <img class="cover" style="--h: 320px" src={leadPost.coverUrl || cameraLens.src} alt={leadPost.coverAlt} loading="lazy" decoding="async" />
+              <div class="panel" style="padding: 28px 32px 32px; gap: 12px">
+                {leadCategory && (
+                  <div class="row gap-3 items-center">
+                    <span class="tag tag--green">{leadCategory.label}</span>
+                  </div>
+                )}
+                <h3 class="h2" style="font-size: clamp(24px, 3vw, 32px)">
+                  <a class="ttl" href={newsPath(leadPost.slug)}>{leadPost.title}</a>
+                </h3>
+                {leadPost.excerpt && <p class="body">{leadPost.excerpt}</p>}
+                <p class="small mu">{[leadPost.authorName && `By ${leadPost.authorName}`, leadPost.dateLabel].filter(Boolean).join(" · ")}</p>
+              </div>
+            </article>
+            <div class="s5 rows">
+              {sidePosts.map((post) => {
+                const category = categoryOf(post, news.categories);
+                return (
+                  <article class="side-post">
+                    <img class="cover" src={post.coverUrl || cameraLens.src} alt="" loading="lazy" decoding="async" />
+                    <div class="stack gap-2">
+                      <p class="eb eb--sm mu">{[category?.label, post.dateLabel].filter(Boolean).join(" · ")}</p>
+                      <h3 class="h3 h3--sm">
+                        <a class="ttl" href={newsPath(post.slug)}>{post.title}</a>
+                      </h3>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="bg-blue-soft sec" aria-labelledby="involve">
+    <div class="wrap g12 items-center">
+      <Image
+        class="s5 cover"
+        style="--h: 460px"
+        src={infoTable}
+        alt="A TOFF and Southwest Missouri Film Office info table with flyers, sign-up QR codes and a Film Office banner"
+        widths={[480, 800, 1000]}
+        sizes="(min-width: 900px) 480px, 100vw"
+      />
+      <div class="s6 at7 stack gap-6">
+        <h2 id="involve" class="h2">There's a place for you at the Foundry.</h2>
+        <p class="lead">Whether you're picking up a camera for the first time or pushing through post, you can help build film in the Ozarks.</p>
+        <div class="ways">
+          {
+            ways.map((way) => (
+              <div class="way">
+                <div class="stack gap-1">
+                  <h3 class="h3 h3--sm">{way.title}</h3>
+                  <p class="body">{way.body}</p>
+                </div>
+                <a class={way.primary ? "btn" : "btn btn2"} href={way.href}>
+                  {way.label}
+                </a>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hero: full-width illustration with a camera-viewfinder frame over it. */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    min-height: min(760px, 92vh);
+    display: flex;
+    align-items: center;
+    padding-block: 96px;
+  }
+  .hero :global(.hero__img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hero__copy {
+    position: relative;
+    width: 100%;
+  }
+  .hero__frame {
+    position: absolute;
+    inset: 40px;
+  }
+  .corner {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    border: 0 solid var(--toff-gold);
+  }
+  .corner--tl { left: 0; top: 0; border-left-width: 3px; border-top-width: 3px; }
+  .corner--tr { right: 0; top: 0; border-right-width: 3px; border-top-width: 3px; }
+  .corner--bl { left: 0; bottom: 0; border-left-width: 3px; border-bottom-width: 3px; }
+  .corner--br { right: 0; bottom: 0; border-right-width: 3px; border-bottom-width: 3px; }
+  .hud--tl, .hud--tr, .hud--bl, .hud--br { position: absolute; }
+  .hud--tl { left: 72px; top: 24px; display: flex; align-items: center; gap: 12px; }
+  .hud--tr { right: 72px; top: 24px; }
+  .hud--bl { left: 72px; bottom: 22px; }
+  .hud--br { right: 72px; bottom: 22px; }
+  .rec {
+    width: 12px;
+    height: 12px;
+    border-radius: 9999px;
+    background: var(--toff-gold);
+  }
+  @media (max-width: 900px) {
+    .hero__frame { inset: 16px; }
+    .corner { width: 28px; height: 28px; }
+    .hud--tr, .hud--bl, .hud--br { display: none; }
+    .hud--tl { left: 44px; top: 8px; font-size: 12px; }
+    .hero { padding-block: 88px 72px; }
+  }
+
+  .nowrap {
+    white-space: nowrap;
+  }
+
+  /* The film strip of location stills. On phones it scrolls sideways. */
+  .strip {
+    margin-top: 56px;
+    background: #000;
+    padding-block: 12px;
+  }
+  .strip__frames {
+    list-style: none;
+    margin: 0;
+    padding: 12px 16px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .strip__frames figure {
+    margin: 0;
+    position: relative;
+  }
+  .strip__frames figcaption {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    font-size: 12px;
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.8);
+  }
+  @media (max-width: 900px) {
+    .strip__frames {
+      grid-template-columns: repeat(4, 78vw);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+    }
+    .strip__frames li {
+      scroll-snap-align: start;
+    }
+  }
+
+  .lead-post {
+    display: flex;
+    flex-direction: column;
+  }
+  .side-post {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  .side-post img {
+    height: 104px;
+  }
+  @media (max-width: 480px) {
+    .side-post {
+      grid-template-columns: 96px minmax(0, 1fr);
+      gap: 16px;
+    }
+    .side-post img {
+      height: 80px;
+    }
+  }
+
+  .ways {
+    border-top: 1px solid var(--toff-blue);
+  }
+  .way {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px 24px;
+    padding-block: 20px;
+    border-bottom: 1px solid var(--toff-blue);
+  }
+  .way > div {
+    flex: 1 1 260px;
+  }
+</style>

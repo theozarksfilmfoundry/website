@@ -1,0 +1,12 @@
+---
+// Shown in place of events or news when Wix could not be reached while the site was built.
+interface Props {
+  what: string;
+}
+const { what } = Astro.props;
+---
+
+<div class="notice notice--warning" role="status">
+  <p class="notice__title">We couldn't load {what} just now</p>
+  <p>Please check back soon.</p>
+</div>

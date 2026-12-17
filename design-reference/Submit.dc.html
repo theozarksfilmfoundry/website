@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Submit · The Ozarks Film Foundry</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400..900&amp;family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..800&amp;display=swap">
+<style>
+body{margin:0;background:#ffffff}
+.pg{font-family:"Atkinson Hyperlegible Next","Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;color:#000000;background:#ffffff}
+.pg a{color:#010188;text-decoration:underline;text-underline-offset:3px;transition:color .12s}
+.pg a:hover{color:#00006b}
+.pg :focus-visible{outline:3px solid #010188;outline-offset:2px}
+.h1,.h2,.h3,.eb{font-family:"League Spartan",Futura,"Century Gothic",system-ui,sans-serif;margin:0}
+.h1{font-size:48px;line-height:1.05;font-weight:800}
+.h2{font-size:36px;line-height:1.1;font-weight:800}
+.h3{font-size:24px;line-height:1.2;font-weight:700}
+.eb{font-size:14px;line-height:1.2;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.lead{font-size:20px;line-height:1.5;margin:0}
+.body{font-size:17px;line-height:1.6;margin:0}
+.small{font-size:14px;line-height:1.5;margin:0}
+.mu{color:#4d4d4d}
+.pg .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:48px;padding:12px 24px;border:2px solid #010188;border-radius:0;background:#010188;color:#ffffff;font-family:inherit;font-size:16px;line-height:1.25;font-weight:700;text-decoration:none;cursor:pointer;transition:background-color .12s,border-color .12s}
+.pg .btn:hover{background:#00006b;border-color:#00006b;color:#ffffff}
+.fld{box-sizing:border-box;width:100%;min-height:48px;padding:11px 14px;border:1px solid #767676;border-radius:0;background:#ffffff;color:#000000;font-family:inherit;font-size:17px}
+.fl{display:flex;flex-direction:column;gap:8px}
+.fl>label{font-size:16px;font-weight:700}
+.hint{font-size:14px;color:#4d4d4d;margin:0}
+.req{color:#a33a00}
+.pg .ty{display:flex;flex-direction:column;gap:4px;width:100%;padding:16px 20px;border:0;border-left:4px solid transparent;border-bottom:1px solid #d9d9d9;background:transparent;font-family:inherit;color:#000000;text-align:left;cursor:pointer;transition:background-color .12s}
+.pg .ty:hover{background:#faf5df}
+.pg .tyon,.pg .tyon:hover{background:#e6e6f5;border-left-color:#010188}
+.ty strong{font-size:17px}
+.ty span{font-size:14px;color:#4d4d4d;line-height:1.4}
+</style>
+</helmet>
+<div class="pg" data-root="" style="width: 1440px; height: 1890px; display: flex; flex-direction: column; overflow: hidden">
+<dc-import name="Header" active="involved" hint-size="1440px,96px"></dc-import>
+
+<section style="padding: 48px 120px; background: #faf5df; display: flex; flex-direction: column; gap: 16px">
+<nav aria-label="Breadcrumb" class="small"><a href="GetInvolved.dc.html">Get Involved</a> <span class="mu" aria-hidden="true">/</span> <span aria-current="page">Submit</span></nav>
+<h1 class="h1">Submit to the Foundry</h1>
+<p class="lead" style="max-width: 760px">Post a project, promote your event, send us your film or join a database. Pick what you're submitting and we'll take it from there.</p>
+</section>
+
+<section style="padding: 64px 120px 96px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start">
+<div role="tablist" aria-label="What are you submitting?" aria-orientation="vertical" style="grid-column: span 4; display: flex; flex-direction: column; border-top: 1px solid #d9d9d9">
+<sc-for list="{{types}}" as="t" hint-placeholder-count="8">
+<sc-if value="{{t.on}}" hint-placeholder-val="{{false}}"><button type="button" role="tab" aria-selected="true" class="ty tyon" onClick="{{t.pick}}"><strong>{{t.label}}</strong><span>{{t.desc}}</span></button></sc-if>
+<sc-if value="{{t.off}}" hint-placeholder-val="{{true}}"><button type="button" role="tab" aria-selected="false" class="ty" onClick="{{t.pick}}"><strong>{{t.label}}</strong><span>{{t.desc}}</span></button></sc-if>
+</sc-for>
+</div>
+
+<div role="tabpanel" style="grid-column: 6 / span 7; display: flex; flex-direction: column; gap: 24px">
+<sc-if value="{{is.event}}" hint-placeholder-val="{{true}}">
+<form aria-label="Community calendar event" style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px"><h2 class="h2">Community calendar event</h2><p class="body mu">Have a film-related event or class to promote? We review every submission and may add it to the calendar and the newsletter.</p></div>
+<div class="fl"><label for="en">Event name <span class="req" aria-hidden="true">*</span></label><input id="en" class="fld" value="Ozarks Horror Shorts Night" required=""></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<div class="fl"><label for="ed">Date <span class="req" aria-hidden="true">*</span></label><input id="ed" class="fld" type="date" required=""></div>
+<div class="fl"><label for="es">Starts</label><input id="es" class="fld" type="time"></div>
+<div class="fl"><label for="ep">Price</label><input id="ep" class="fld" placeholder="Free, $10"></div>
+</div>
+<div class="fl"><label for="ev">Venue and address <span class="req" aria-hidden="true">*</span></label><input id="ev" class="fld" required=""></div>
+<div class="fl"><label for="edsc">Description <span class="req" aria-hidden="true">*</span></label><textarea id="edsc" class="fld" rows="4" required=""></textarea></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<div class="fl"><label for="eu">Ticket or info link</label><input id="eu" class="fld" type="url"></div>
+<div class="fl"><label for="ei">Event image</label><input id="ei" class="fld" type="file"></div>
+</div>
+<div class="fl"><label for="em">Your email <span class="req" aria-hidden="true">*</span></label><input id="em" class="fld" type="email" required=""><p class="hint">We'll let you know when it's reviewed.</p></div>
+<div><button class="btn" type="submit">Submit event</button></div>
+</form>
+</sc-if>
+<sc-if value="{{is.job}}" hint-placeholder-val="{{false}}">
+<form aria-label="Project or job listing" style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px"><h2 class="h2">Project or job listing</h2><p class="body mu">Need help with a project? We'll list approved projects on the site and send them to our email list. Paid or volunteer, just tell us which.</p></div>
+<div class="fl"><label for="jt">Project title <span class="req" aria-hidden="true">*</span></label><input id="jt" class="fld" required=""></div>
+<div class="fl"><label for="jr">Roles you need <span class="req" aria-hidden="true">*</span></label><input id="jr" class="fld" placeholder="Gaffer, 1st AC, sound mixer" required=""></div>
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; gap: 24px"><legend style="font-weight: 700; margin-bottom: 8px">Pay</legend><label style="display: flex; gap: 8px; align-items: center"><input type="radio" name="pay" checked="" style="width: 20px; height: 20px; accent-color: #010188">Paid</label><label style="display: flex; gap: 8px; align-items: center"><input type="radio" name="pay" style="width: 20px; height: 20px; accent-color: #010188">Volunteer</label></fieldset>
+<div class="fl"><label for="jd">Dates and details</label><textarea id="jd" class="fld" rows="4"></textarea></div>
+<div class="fl"><label for="jm">Contact email <span class="req" aria-hidden="true">*</span></label><input id="jm" class="fld" type="email" required=""></div>
+<div><button class="btn" type="submit">Submit listing</button></div>
+</form>
+</sc-if>
+<sc-if value="{{is.showcase}}" hint-placeholder-val="{{false}}">
+<form aria-label="Filmmakers Showcase submission" style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px"><h2 class="h2">Filmmakers Showcase</h2><p class="body mu">Want your film on the Studio 1 screen? Submit it with a screener link and we'll be in touch.</p></div>
+<div class="fl"><label for="st">Film title <span class="req" aria-hidden="true">*</span></label><input id="st" class="fld" required=""></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px"><div class="fl"><label for="sr">Runtime (minutes) <span class="req" aria-hidden="true">*</span></label><input id="sr" class="fld" type="number" required=""></div><div class="fl"><label for="sy">Year completed</label><input id="sy" class="fld" type="number"></div></div>
+<div class="fl"><label for="sl">Screener link <span class="req" aria-hidden="true">*</span></label><input id="sl" class="fld" type="url" placeholder="Vimeo or YouTube, with password if private" required=""></div>
+<div class="fl"><label for="ss">Synopsis</label><textarea id="ss" class="fld" rows="4"></textarea></div>
+<div class="fl"><label for="sm">Your email <span class="req" aria-hidden="true">*</span></label><input id="sm" class="fld" type="email" required=""></div>
+<div><button class="btn" type="submit">Submit film</button></div>
+</form>
+</sc-if>
+<sc-if value="{{is.crew}}" hint-placeholder-val="{{false}}">
+<form aria-label="Crew database" style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px"><h2 class="h2">Regional crew list</h2><p class="body mu">Local filmmaker or crew? Join the list productions use to hire in the region.</p></div>
+<div class="fl"><label for="cn">Name <span class="req" aria-hidden="true">*</span></label><input id="cn" class="fld" required=""></div>
+<div class="fl"><label for="cd">Departments and roles <span class="req" aria-hidden="true">*</span></label><input id="cd" class="fld" placeholder="Camera: 1st AC, DIT" required=""></div>
+<div class="fl"><label for="cc">Credits or reel link</label><input id="cc" class="fld" type="url"></div>
+<div class="fl"><label for="ce">Email <span class="req" aria-hidden="true">*</span></label><input id="ce" class="fld" type="email" required=""></div>
+<div><button class="btn" type="submit">Join the crew list</button></div>
+</form>
+</sc-if>
+<sc-if value="{{is.creator}}" hint-placeholder-val="{{false}}">
+<form aria-label="Creator Series assets" style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px"><h2 class="h2">Creator Series speaker assets</h2><p class="body mu">Booked for a Creator Series or Filmmakers on Filmmaking event? Send your bio and photos here. Want to be considered? <a href="Contact.dc.html">Reach out to us directly</a>.</p></div>
+<div class="fl"><label for="an">Name <span class="req" aria-hidden="true">*</span></label><input id="an" class="fld" required=""></div>
+<div class="fl"><label for="ab">Short bio <span class="req" aria-hidden="true">*</span></label><textarea id="ab" class="fld" rows="4" required=""></textarea></div>
+<div class="fl"><label for="ap">Headshot and stills</label><input id="ap" class="fld" type="file" multiple=""></div>
+<div><button class="btn" type="submit">Send assets</button></div>
+</form>
+</sc-if>
+<sc-if value="{{is.email}}" hint-placeholder-val="{{false}}">
+<form aria-label="Email list" style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px"><h2 class="h2">Join the email list</h2><p class="body mu">Hear about upcoming events, workshops and project opportunities, once a month.</p></div>
+<div class="fl"><label for="ml">Email <span class="req" aria-hidden="true">*</span></label><input id="ml" class="fld" type="email" required=""></div>
+<div><button class="btn" type="submit">Subscribe</button></div>
+</form>
+</sc-if>
+<sc-if value="{{is.volunteer}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 16px"><h2 class="h2">Volunteer sign-up</h2><p class="body mu">Want to help run events, join a committee or support what we do? Volunteers sign up and schedule shifts through POINT, and we'll get you into the next training class.</p><div><a class="btn" href="GetInvolved.dc.html">Volunteer with us</a></div></div>
+</sc-if>
+<sc-if value="{{is.location}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 16px"><h2 class="h2">Add a location</h2><p class="body mu">Property owners can list a location for film projects on the Film Office's residents page. You must own the property to submit.</p><div><a class="btn" href="Residents.dc.html">List your location</a></div></div>
+</sc-if>
+</div>
+</section>
+
+<div style="flex-grow: 1"></div>
+<dc-import name="Footer" hint-size="1440px,520px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1890}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { k: 'event' }; }
+  renderVals() {
+    const defs = [
+      ['event', 'Community calendar event', 'Promote a film-related event or class'],
+      ['job', 'Project or job listing', 'Find crew for a paid or volunteer project'],
+      ['showcase', 'Filmmakers Showcase', 'Submit your film to screen'],
+      ['crew', 'Regional crew list', 'Be considered for local projects'],
+      ['location', 'Location', 'Add a property you own'],
+      ['creator', 'Creator Series assets', 'For booked speakers'],
+      ['volunteer', 'Volunteer', 'Help run events and committees'],
+      ['email', 'Email list', 'Events, workshops and opportunities']
+    ];
+    const k = this.state.k;
+    const types = defs.map(([key, label, desc]) => ({ label, desc, on: key === k, off: key !== k, pick: () => this.setState({ k: key }) }));
+    const is = {}; defs.forEach(([key]) => { is[key] = key === k; });
+    return { types, is };
+  }
+}
+</script>
+</body>
+</html>

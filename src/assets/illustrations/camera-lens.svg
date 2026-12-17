@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" preserveAspectRatio="xMidYMid slice">
+<defs><radialGradient id="rim" cx="700" cy="480" r="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2a2aa8"/><stop offset="1" stop-color="#03031c"/></radialGradient><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></defs>
+
+<rect width="1600" height="1000" fill="#03031c"/><rect x="1120" y="300" width="420" height="360" fill="#0a0a3a"/><rect x="1180" y="250" width="160" height="60" fill="#0a0a3a"/>
+<circle cx="700" cy="480" r="430" fill="#08082e"/><circle cx="700" cy="480" r="400" fill="url(#rim)"/><circle cx="700" cy="480" r="330" fill="#050520"/>
+<circle cx="700" cy="480" r="300" fill="none" stroke="#1c1c70" stroke-width="10"/><circle cx="700" cy="480" r="230" fill="#0b0b40"/><circle cx="700" cy="480" r="160" fill="#02020f"/><circle cx="700" cy="480" r="110" fill="#0d0d4a"/><circle cx="700" cy="480" r="70" fill="#010108"/>
+<path d="M560 330 A 200 200 0 0 1 820 310" fill="none" stroke="#e8d57a" stroke-width="14" stroke-linecap="round" opacity="0.85"/>
+<path d="M600 400 A 110 110 0 0 1 700 370" fill="none" stroke="#f1e3a0" stroke-width="8" stroke-linecap="round" opacity="0.7"/>
+<circle cx="760" cy="430" r="18" fill="#cfb53b" opacity="0.6"/><circle cx="640" cy="560" r="10" fill="#7a7ad8" opacity="0.6"/>
+<g stroke="#cfb53b" stroke-width="3" opacity="0.5"><line x1="700" y1="80" x2="700" y2="110"/><line x1="1100" y1="480" x2="1070" y2="480"/></g><rect width="1600" height="1000" filter="url(#grain)" opacity="0.08"/>
+</svg>
