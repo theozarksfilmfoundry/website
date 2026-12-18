@@ -64,6 +64,5 @@ The site is built ahead of time. A new event or news post appears on the site th
 the site is built and published, not the moment you save it in Wix. Ticket availability, RSVPs
 and forms are always live.
 
-Once the site has a host, the usual fix is a "deploy hook": a web address the host gives you
-that rebuilds the site when called. Wix dashboard → Automations can call it whenever an event
-or post is published. A daily scheduled rebuild also works.
+The site is rebuilt automatically every day by GitHub Actions. To publish sooner, open the
+repository on GitHub → Actions → **Deploy to GitHub Pages** → **Run workflow**.

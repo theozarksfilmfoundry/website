@@ -53,6 +53,10 @@ to supply.
 
 ## Publishing
 
-`npm run build` produces a plain static site in `dist/` that any static host can serve
-(Netlify, Cloudflare Pages, Vercel, GitHub Pages). No host is set up yet. If the site's
-address will not be `https://www.ozarksfilmfoundry.org`, change `site` in `astro.config.mjs`.
+The site is hosted on GitHub Pages at <https://next.ozarksfilmfoundry.org>.
+`.github/workflows/deploy.yml` builds and publishes it on every push to `main`, once a day
+(to pick up new Wix events and posts), and on demand from the Actions tab
+(**Deploy to GitHub Pages → Run workflow**).
+
+When the site moves to its final address, change `site` in `astro.config.mjs` and the domain
+in `public/CNAME`, then update the custom domain in the repository's Settings → Pages.
