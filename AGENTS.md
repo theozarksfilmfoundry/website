@@ -6,7 +6,7 @@ words, show them the page, and never ask them to edit code themselves.
 
 ## Run it
 
-Needs Node.js 22.12 or newer. Nothing else: no accounts, no keys, no `.env` file.
+Needs Node.js 22.23.4 or newer (24 recommended). Nothing else: no accounts, no keys, no `.env` file.
 
 ```bash
 npm install

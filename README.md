@@ -8,7 +8,7 @@ managed in the organisation's Wix dashboard.
 
 You don't need to know how to code.
 
-1. Install [Node.js](https://nodejs.org) (version 22.12 or newer) and get this project from GitHub.
+1. Install [Node.js](https://nodejs.org) (version 24 recommended; 22.23.4 at minimum) and get this project from GitHub.
 2. Open the project folder in your coding agent (Claude Code, Cursor, Codex, Copilot, …).
 3. Say what you want, for example:
    - "Change the phone number for the Film Office."
